@@ -4,5 +4,5 @@
 
 | Dataset | Dias consecutivos | Endpoints | Dados embutidos de | Ação |
 |---------|-------------------|-----------|-------------------|------|
-| nbs | 4 | https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx | 2026-11-04 | Verificar URL e schema oficiais; atualizar fetcher e executar refresh. Consultar docs/DATA-SOURCE-MAINTENANCE.md |
-| portos | 13 | https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas, https://www.gov.br/antaq/pt-br/central-de-conteudos/Instalaesporturias06052025.zip | 2026-11-04 | Verificar URL e schema oficiais; atualizar fetcher e executar refresh. Consultar docs/DATA-SOURCE-MAINTENANCE.md |
+| nbs | 5 | https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx | 2026-11-04 | Verificar URL e schema oficiais; atualizar fetcher e executar refresh. Consultar docs/DATA-SOURCE-MAINTENANCE.md |
+| portos | 14 | https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas, https://www.gov.br/antaq/pt-br/central-de-conteudos/Instalaesporturias06052025.zip | 2026-11-04 | Verificar URL e schema oficiais; atualizar fetcher e executar refresh. Consultar docs/DATA-SOURCE-MAINTENANCE.md |
