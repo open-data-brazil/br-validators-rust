@@ -1,5 +1,10 @@
 {
   "datasetId": "aeroportos",
-  "status": "ok",
-  "primeiraFalhaEm": null
+  "status": "source_blocked",
+  "failureKind": "source_blocked",
+  "primeiraFalhaEm": "2026-12-01",
+  "endpoints": [
+    "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
+  ],
+  "mensagem": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: HTTP 500 at https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
 }

@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-11-30T13:06:05.467254012+00:00",
+  "executadoEm": "2026-12-01T20:36:19.981007967+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -18,7 +18,8 @@
     },
     {
       "id": "aeroportos",
-      "status": "ok",
+      "status": "embedded_retained",
+      "sourceStatus": "source_blocked",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -29,11 +30,12 @@
         "aeroportos": 533,
         "comIata": 87
       },
-      "message": "Fonte verificada"
+      "message": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: HTTP 500 at https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
     },
     {
       "id": "anp-combustiveis",
-      "status": "ok",
+      "status": "embedded_retained",
+      "sourceStatus": "source_unavailable",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -47,7 +49,7 @@
         "semanas": 1,
         "ufs": 27
       },
-      "message": "Fonte verificada"
+      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
     },
     {
       "id": "bancos",
@@ -339,13 +341,13 @@
       "status": "ok",
       "changed": true,
       "changes": {
-        "adicionados": 0,
+        "adicionados": 20,
         "removidos": 10,
         "alterados": 0
       },
       "contagens": {
-        "cotacoes": 850,
-        "diasUteis": 85,
+        "cotacoes": 860,
+        "diasUteis": 86,
         "moedas": 10
       },
       "message": "Fonte verificada"
@@ -411,6 +413,30 @@
   ],
   "sourceAlerts": [
     {
+      "datasetId": "aeroportos",
+      "severity": "warning",
+      "status": "source_blocked",
+      "message": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: HTTP 500 at https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv",
+      "endpoints": [
+        "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
+      ],
+      "retainedEmbeddedDataFrom": "2026-10-26",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "anp-combustiveis",
+      "severity": "warning",
+      "status": "source_unavailable",
+      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
+      "endpoints": [
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-04",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
+    },
+    {
       "datasetId": "csosn",
       "severity": "warning",
       "status": "embedded_retained",
@@ -420,7 +446,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 26
+      "consecutiveFailureDays": 27
     },
     {
       "datasetId": "feriados",
@@ -432,7 +458,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 27
+      "consecutiveFailureDays": 28
     },
     {
       "datasetId": "inss",
@@ -444,7 +470,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 27
+      "consecutiveFailureDays": 28
     },
     {
       "datasetId": "irpf",
@@ -456,7 +482,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 27
+      "consecutiveFailureDays": 28
     },
     {
       "datasetId": "nbs",
@@ -468,7 +494,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 5
+      "consecutiveFailureDays": 6
     },
     {
       "datasetId": "nfe-cuf",
@@ -480,7 +506,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 26
+      "consecutiveFailureDays": 27
     },
     {
       "datasetId": "portos",
@@ -493,16 +519,16 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 14
+      "consecutiveFailureDays": 15
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
     "datasetsAlterados": 2,
-    "totalAdicionados": 1,
+    "totalAdicionados": 21,
     "totalRemovidos": 11,
     "totalAlterados": 0,
-    "sourceAlerts": 7,
+    "sourceAlerts": 9,
     "criticalAlerts": 2
   }
 }
