@@ -14,7 +14,7 @@
     "https://ftp.ibge.gov.br/Perfil_Municipios/2024/Base_de_Dados/Base_MUNIC_2024_20251107.xlsx",
     "https://www.ibge.gov.br/estatisticas/economicas/contabilidade/9078-pesquisa-de-informacoes-municipais.html"
   ],
-  "capturadoEm": "2026-09-24",
+  "capturadoEm": "2026-12-01",
   "contagens": {
     "capitais": 27,
     "estimativaRows": 50,
@@ -31,8 +31,8 @@
   "arquivos": [
     {
       "path": "iss-munic-ibge.json",
-      "sha256": "6b75cb9506f371d4957ee16cec64e9aca8386c50dc49d9382d8cf5760b07f836",
-      "bytes": 797462
+      "sha256": "e163777c747e53874f67a9e9894baa9e3831c50a172d88f895c48ddb45f0667d",
+      "bytes": 797465
     },
     {
       "path": "iss-municipal.json",

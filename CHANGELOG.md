@@ -6,6 +6,15 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ## [Unreleased]
 
+## [0.1.27] - 2026-12-01
+
+### Dados
+
+| Dataset | + | − | ~ | Capturado em |
+|---------|---|---|---|--------------|
+| ISS municipal alíquotas — partial embed (capitals + top PIB) | 0 | 0 | 1 | 2026-12-01 |
+
+
 ## [0.1.26] - 2026-12-01
 
 ### Dados
