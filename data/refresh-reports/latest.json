@@ -1,8 +1,23 @@
 {
-  "executadoEm": "2026-12-02T01:44:36.721027771+00:00",
+  "executadoEm": "2026-12-03T01:47:29.746446809+00:00",
   "datasets": [
     {
-      "id": "cep-faixas",
+      "id": "ibge",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "estados": 27,
+        "municipios": 5571
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "aeroportos",
       "status": "embedded_retained",
       "sourceStatus": "source_empty",
       "changed": false,
@@ -12,12 +27,47 @@
         "alterados": 0
       },
       "contagens": {
-        "faixas": 24649
+        "aeroportos": 533,
+        "comIata": 87
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: resposta HTTP (398181853 bytes) acima do limite de 209715200 bytes"
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"CÓDIGO OACI\", \"NOME\", \"MUNICÍPIO ATENDIDO\", \"UF\"]"
     },
     {
-      "id": "cst",
+      "id": "anp-combustiveis",
+      "status": "embedded_retained",
+      "sourceStatus": "source_unavailable",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "municipios": 396,
+        "precosMedios": 2426,
+        "produtos": 7,
+        "semanas": 1,
+        "ufs": 27
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+    },
+    {
+      "id": "bancos",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "bancos": 463
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"ISPB\", \"Nome_Reduzido\", \"Número_Código\", \"Participa_da_Compe\", \"Nome_Extenso\"]"
+    },
+    {
+      "id": "cbo",
       "status": "ok",
       "changed": false,
       "changes": {
@@ -26,15 +76,12 @@
         "alterados": 0
       },
       "contagens": {
-        "cofins": 33,
-        "icms": 11,
-        "ipi": 14,
-        "pis": 33
+        "cbo": 2694
       },
       "message": "Fonte verificada"
     },
     {
-      "id": "esocial",
+      "id": "cest",
       "status": "ok",
       "changed": false,
       "changes": {
@@ -43,30 +90,12 @@
         "alterados": 0
       },
       "contagens": {
-        "categorias": 47,
-        "rubricas": 208
+        "cest": 1018
       },
       "message": "Fonte verificada"
     },
     {
-      "id": "iss-municipal",
-      "status": "ok",
-      "changed": true,
-      "changes": {
-        "adicionados": 0,
-        "removidos": 0,
-        "alterados": 1
-      },
-      "contagens": {
-        "capitais": 27,
-        "estimativaRows": 50,
-        "municIbgeMunicipios": 5071,
-        "municipios": 500
-      },
-      "message": "Fonte verificada"
-    },
-    {
-      "id": "lc116",
+      "id": "cfop",
       "status": "ok",
       "changed": false,
       "changes": {
@@ -75,47 +104,483 @@
         "alterados": 0
       },
       "contagens": {
-        "lc116": 200
+        "cfop": 689
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "cnaes",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "cnaes": 1332
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "cnpj-motivos",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "motivos": 61
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "csosn",
+      "status": "embedded_retained",
+      "sourceStatus": "embedded_retained",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "csosn": 10
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request"
+    },
+    {
+      "id": "feriados",
+      "status": "embedded_retained",
+      "sourceStatus": "embedded_retained",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "feriadosNacionaisFixos": 9,
+        "feriadosNacionaisMoveis": 1,
+        "pontosFacultativosFederais": 9,
+        "portariaExtras": 2
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+    },
+    {
+      "id": "incoterms",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "incoterms": 11
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "inss",
+      "status": "embedded_retained",
+      "sourceStatus": "embedded_retained",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "anos": 1,
+        "faixas": 4
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabelas-de-contribuicao"
+    },
+    {
+      "id": "irpf",
+      "status": "embedded_retained",
+      "sourceStatus": "embedded_retained",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "anos": 1,
+        "faixas": 5
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas"
+    },
+    {
+      "id": "moedas",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "moedas": 154
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+    },
+    {
+      "id": "natureza-juridica",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "naturezas": 90
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "nbs",
+      "status": "embedded_retained",
+      "sourceStatus": "source_unavailable",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "nbs": 917
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx"
+    },
+    {
+      "id": "ncm",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "ncm": 10516
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "nfe-cuf",
+      "status": "embedded_retained",
+      "sourceStatus": "embedded_retained",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "cuf": 27
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.ibge.gov.br/explica/codigos-dos-municipios.php"
+    },
+    {
+      "id": "paises-bacen",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "paises": 254
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "pncp-reference",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "amparos-legais": 192,
+        "criterios-julgamento": 16,
+        "fontes-orcamentarias": 6,
+        "modalidades": 20,
+        "modos-disputa": 6,
+        "tipos-contrato": 12,
+        "tipos-instrumentos-cobranca": 1,
+        "tipos-instrumentos-convocatorios": 5
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "portos",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "portos": 1094
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: ZIP: invalid Zip archive: Could not find EOCD"
+    },
+    {
+      "id": "ptax",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "cotacoes": 860,
+        "diasUteis": 86,
+        "moedas": 10
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+    },
+    {
+      "id": "selic",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "dias": 90,
+        "observacoes": 90
+      },
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+    },
+    {
+      "id": "telefone-ddd",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "ddds": 67
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "transparencia-snapshots",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "endpoints": 8,
+        "queryAdapter": 7
+      },
+      "message": "Fonte verificada"
+    },
+    {
+      "id": "tse-municipios",
+      "status": "ok",
+      "changed": false,
+      "changes": {
+        "adicionados": 0,
+        "removidos": 0,
+        "alterados": 0
+      },
+      "contagens": {
+        "municipios": 5571
       },
       "message": "Fonte verificada"
     }
   ],
   "sourceAlerts": [
     {
-      "datasetId": "cep-faixas",
+      "datasetId": "aeroportos",
       "severity": "warning",
       "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: resposta HTTP (398181853 bytes) acima do limite de 209715200 bytes",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"CÓDIGO OACI\", \"NOME\", \"MUNICÍPIO ATENDIDO\", \"UF\"]",
       "endpoints": [
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/11_RO.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/12_AC.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/13_AM.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/14_RR.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/15_PA.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/16_AP.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/17_TO.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/21_MA.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/22_PI.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/23_CE.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/24_RN.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/25_PB.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/26_PE.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/27_AL.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/28_SE.zip",
-        "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/UF/29_BA.zip"
+        "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
+      ],
+      "retainedEmbeddedDataFrom": "2026-10-26",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "anp-combustiveis",
+      "severity": "critical",
+      "status": "source_unavailable",
+      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
+      "endpoints": [
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-04",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 2
+    },
+    {
+      "datasetId": "bancos",
+      "severity": "warning",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"ISPB\", \"Nome_Reduzido\", \"Número_Código\", \"Participa_da_Compe\", \"Nome_Extenso\"]",
+      "endpoints": [
+        "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-24",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "csosn",
+      "severity": "warning",
+      "status": "embedded_retained",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request",
+      "endpoints": [
+        "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/a03_10"
+      ],
+      "retainedEmbeddedDataFrom": "2026-06-27",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 28
+    },
+    {
+      "datasetId": "feriados",
+      "severity": "warning",
+      "status": "embedded_retained",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026",
+      "endpoints": [
+        "https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 29
+    },
+    {
+      "datasetId": "inss",
+      "severity": "warning",
+      "status": "embedded_retained",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabelas-de-contribuicao",
+      "endpoints": [
+        "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabelas-de-contribuicao"
+      ],
+      "retainedEmbeddedDataFrom": "2026-06-26",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 29
+    },
+    {
+      "datasetId": "irpf",
+      "severity": "warning",
+      "status": "embedded_retained",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas",
+      "endpoints": [
+        "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas"
+      ],
+      "retainedEmbeddedDataFrom": "2026-06-26",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 29
+    },
+    {
+      "datasetId": "moedas",
+      "severity": "warning",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
+      "endpoints": [
+        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/Moedas?$format=json"
+      ],
+      "retainedEmbeddedDataFrom": "2026-10-26",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "nbs",
+      "severity": "critical",
+      "status": "source_unavailable",
+      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx",
+      "endpoints": [
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-04",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 7
+    },
+    {
+      "datasetId": "nfe-cuf",
+      "severity": "warning",
+      "status": "embedded_retained",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.ibge.gov.br/explica/codigos-dos-municipios.php",
+      "endpoints": [
+        "https://www.ibge.gov.br/explica/codigos-dos-municipios.php"
+      ],
+      "retainedEmbeddedDataFrom": "2026-06-26",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 28
+    },
+    {
+      "datasetId": "portos",
+      "severity": "critical",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: ZIP: invalid Zip archive: Could not find EOCD",
+      "endpoints": [
+        "https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas",
+        "https://www.gov.br/antaq/pt-br/central-de-conteudos/Instalaesporturias06052025.zip"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-04",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 16
+    },
+    {
+      "datasetId": "ptax",
+      "severity": "warning",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
+      "endpoints": [
+        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda=%27AUD%27&@dataInicial=%2707-30-2026%27&@dataFinalCotacao=%2712-02-2026%27&$format=json"
+      ],
+      "retainedEmbeddedDataFrom": "2026-12-01",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "selic",
+      "severity": "warning",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
+      "endpoints": [
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=04/09/2026&dataFinal=02/12/2026"
+      ],
+      "retainedEmbeddedDataFrom": "2026-12-01",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
       "consecutiveFailureDays": 1
     }
   ],
   "resumo": {
-    "datasetsVerificados": 5,
-    "datasetsAlterados": 1,
+    "datasetsVerificados": 27,
+    "datasetsAlterados": 0,
     "totalAdicionados": 0,
     "totalRemovidos": 0,
-    "totalAlterados": 1,
-    "sourceAlerts": 1,
-    "criticalAlerts": 0
+    "totalAlterados": 0,
+    "sourceAlerts": 13,
+    "criticalAlerts": 3
   }
 }

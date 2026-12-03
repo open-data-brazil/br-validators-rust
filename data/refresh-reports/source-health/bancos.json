@@ -1,5 +1,10 @@
 {
   "datasetId": "bancos",
-  "status": "ok",
-  "primeiraFalhaEm": null
+  "status": "source_empty",
+  "failureKind": "parse_error",
+  "primeiraFalhaEm": "2026-12-02",
+  "endpoints": [
+    "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv"
+  ],
+  "mensagem": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"ISPB\", \"Nome_Reduzido\", \"Número_Código\", \"Participa_da_Compe\", \"Nome_Extenso\"]"
 }

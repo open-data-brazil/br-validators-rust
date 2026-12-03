@@ -1,10 +1,10 @@
 {
   "datasetId": "aeroportos",
-  "status": "source_blocked",
-  "failureKind": "source_blocked",
-  "primeiraFalhaEm": "2026-12-01",
+  "status": "source_empty",
+  "failureKind": "parse_error",
+  "primeiraFalhaEm": "2026-12-02",
   "endpoints": [
     "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
   ],
-  "mensagem": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: HTTP 500 at https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
+  "mensagem": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"CÓDIGO OACI\", \"NOME\", \"MUNICÍPIO ATENDIDO\", \"UF\"]"
 }
