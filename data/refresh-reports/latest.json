@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-03T01:47:29.746446809+00:00",
+  "executadoEm": "2026-12-04T03:59:16.842650363+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -18,8 +18,7 @@
     },
     {
       "id": "aeroportos",
-      "status": "embedded_retained",
-      "sourceStatus": "source_empty",
+      "status": "ok",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -30,7 +29,7 @@
         "aeroportos": 533,
         "comIata": 87
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"CÓDIGO OACI\", \"NOME\", \"MUNICÍPIO ATENDIDO\", \"UF\"]"
+      "message": "Fonte verificada"
     },
     {
       "id": "anp-combustiveis",
@@ -53,18 +52,17 @@
     },
     {
       "id": "bancos",
-      "status": "embedded_retained",
-      "sourceStatus": "source_empty",
-      "changed": false,
+      "status": "ok",
+      "changed": true,
       "changes": {
         "adicionados": 0,
         "removidos": 0,
-        "alterados": 0
+        "alterados": 1
       },
       "contagens": {
         "bancos": 463
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"ISPB\", \"Nome_Reduzido\", \"Número_Código\", \"Participa_da_Compe\", \"Nome_Extenso\"]"
+      "message": "Fonte verificada"
     },
     {
       "id": "cbo",
@@ -217,8 +215,7 @@
     },
     {
       "id": "moedas",
-      "status": "embedded_retained",
-      "sourceStatus": "source_empty",
+      "status": "ok",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -228,7 +225,7 @@
       "contagens": {
         "moedas": 154
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+      "message": "Fonte verificada"
     },
     {
       "id": "natureza-juridica",
@@ -261,7 +258,8 @@
     },
     {
       "id": "ncm",
-      "status": "ok",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -271,7 +269,7 @@
       "contagens": {
         "ncm": 10516
       },
-      "message": "Fonte verificada"
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: missing field `Nomenclaturas` at line 6 column 1"
     },
     {
       "id": "nfe-cuf",
@@ -340,36 +338,34 @@
     },
     {
       "id": "ptax",
-      "status": "embedded_retained",
-      "sourceStatus": "source_empty",
-      "changed": false,
+      "status": "ok",
+      "changed": true,
       "changes": {
-        "adicionados": 0,
-        "removidos": 0,
+        "adicionados": 20,
+        "removidos": 30,
         "alterados": 0
       },
       "contagens": {
-        "cotacoes": 860,
-        "diasUteis": 86,
+        "cotacoes": 850,
+        "diasUteis": 85,
         "moedas": 10
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+      "message": "Fonte verificada"
     },
     {
       "id": "selic",
-      "status": "embedded_retained",
-      "sourceStatus": "source_empty",
-      "changed": false,
+      "status": "ok",
+      "changed": true,
       "changes": {
-        "adicionados": 0,
-        "removidos": 0,
+        "adicionados": 3,
+        "removidos": 3,
         "alterados": 0
       },
       "contagens": {
         "dias": 90,
         "observacoes": 90
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+      "message": "Fonte verificada"
     },
     {
       "id": "telefone-ddd",
@@ -417,18 +413,6 @@
   ],
   "sourceAlerts": [
     {
-      "datasetId": "aeroportos",
-      "severity": "warning",
-      "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"CÓDIGO OACI\", \"NOME\", \"MUNICÍPIO ATENDIDO\", \"UF\"]",
-      "endpoints": [
-        "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos/lista-de-aerodromos-publicos/aerodromospublicosv1.csv/@@download/file/aerodromospublicosv1.csv"
-      ],
-      "retainedEmbeddedDataFrom": "2026-10-26",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
-    },
-    {
       "datasetId": "anp-combustiveis",
       "severity": "critical",
       "status": "source_unavailable",
@@ -438,19 +422,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "bancos",
-      "severity": "warning",
-      "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: cabeçalho CSV não contém [\"ISPB\", \"Nome_Reduzido\", \"Número_Código\", \"Participa_da_Compe\", \"Nome_Extenso\"]",
-      "endpoints": [
-        "https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv"
-      ],
-      "retainedEmbeddedDataFrom": "2026-11-24",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 4
     },
     {
       "datasetId": "csosn",
@@ -462,7 +434,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 28
+      "consecutiveFailureDays": 30
     },
     {
       "datasetId": "feriados",
@@ -474,7 +446,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 29
+      "consecutiveFailureDays": 31
     },
     {
       "datasetId": "inss",
@@ -486,7 +458,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 29
+      "consecutiveFailureDays": 31
     },
     {
       "datasetId": "irpf",
@@ -498,19 +470,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 29
-    },
-    {
-      "datasetId": "moedas",
-      "severity": "warning",
-      "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
-      "endpoints": [
-        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/Moedas?$format=json"
-      ],
-      "retainedEmbeddedDataFrom": "2026-10-26",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 31
     },
     {
       "datasetId": "nbs",
@@ -522,7 +482,19 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 7
+      "consecutiveFailureDays": 9
+    },
+    {
+      "datasetId": "ncm",
+      "severity": "warning",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: missing field `Nomenclaturas` at line 6 column 1",
+      "endpoints": [
+        "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-18",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
     },
     {
       "datasetId": "nfe-cuf",
@@ -534,7 +506,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 28
+      "consecutiveFailureDays": 30
     },
     {
       "datasetId": "portos",
@@ -547,40 +519,16 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 16
-    },
-    {
-      "datasetId": "ptax",
-      "severity": "warning",
-      "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
-      "endpoints": [
-        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda=%27AUD%27&@dataInicial=%2707-30-2026%27&@dataFinalCotacao=%2712-02-2026%27&$format=json"
-      ],
-      "retainedEmbeddedDataFrom": "2026-12-01",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
-    },
-    {
-      "datasetId": "selic",
-      "severity": "warning",
-      "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
-      "endpoints": [
-        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=04/09/2026&dataFinal=02/12/2026"
-      ],
-      "retainedEmbeddedDataFrom": "2026-12-01",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 18
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 0,
-    "totalAdicionados": 0,
-    "totalRemovidos": 0,
-    "totalAlterados": 0,
-    "sourceAlerts": 13,
+    "datasetsAlterados": 3,
+    "totalAdicionados": 23,
+    "totalRemovidos": 33,
+    "totalAlterados": 1,
+    "sourceAlerts": 9,
     "criticalAlerts": 3
   }
 }

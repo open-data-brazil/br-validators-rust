@@ -1,10 +1,5 @@
 {
   "datasetId": "moedas",
-  "status": "source_empty",
-  "failureKind": "parse_error",
-  "primeiraFalhaEm": "2026-12-02",
-  "endpoints": [
-    "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/Moedas?$format=json"
-  ],
-  "mensagem": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+  "status": "ok",
+  "primeiraFalhaEm": null
 }

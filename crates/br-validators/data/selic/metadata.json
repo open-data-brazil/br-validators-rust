@@ -8,23 +8,23 @@
     "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarGraficoPorId&hdOidSeriesSelecionadas=432",
     "https://www.bcb.gov.br/controleinflacao/copom"
   ],
-  "capturadoEm": "2026-12-01",
+  "capturadoEm": "2026-12-04",
   "contagens": {
     "dias": 90,
     "observacoes": 90
   },
   "alteracoes": {
-    "adicionados": 1,
-    "removidos": 1,
+    "adicionados": 3,
+    "removidos": 3,
     "alterados": 0,
-    "comparadoCom": "2026-11-30"
+    "comparadoCom": "2026-12-01"
   },
   "agendamento": "diario",
   "arquivos": [
     {
       "path": "selic.json",
-      "sha256": "ae91a6a11650e07e7e4a2422bb4be6bcaa83b7bd36ee5ec3fedf92a28da76c02",
-      "bytes": 4849
+      "sha256": "4346e877aa45c4884a1f810a5d0dffdae97ff0ac24ae026f137611ca721342fc",
+      "bytes": 4852
     }
   ],
   "documentacao": "docs/OFFICIAL-SOURCES.md#selic-meta-sgs-432"

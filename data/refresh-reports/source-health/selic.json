@@ -1,10 +1,5 @@
 {
   "datasetId": "selic",
-  "status": "source_empty",
-  "failureKind": "parse_error",
-  "primeiraFalhaEm": "2026-12-02",
-  "endpoints": [
-    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=04/09/2026&dataFinal=02/12/2026"
-  ],
-  "mensagem": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+  "status": "ok",
+  "primeiraFalhaEm": null
 }

@@ -1,10 +1,5 @@
 {
   "datasetId": "ptax",
-  "status": "source_empty",
-  "failureKind": "parse_error",
-  "primeiraFalhaEm": "2026-12-02",
-  "endpoints": [
-    "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda=%27AUD%27&@dataInicial=%2707-30-2026%27&@dataFinalCotacao=%2712-02-2026%27&$format=json"
-  ],
-  "mensagem": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+  "status": "ok",
+  "primeiraFalhaEm": null
 }
