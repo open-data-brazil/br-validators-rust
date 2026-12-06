@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-05T11:37:53.275288044+00:00",
+  "executadoEm": "2026-12-06T11:32:01.612342926+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -258,7 +258,8 @@
     },
     {
       "id": "ncm",
-      "status": "ok",
+      "status": "embedded_retained",
+      "sourceStatus": "source_empty",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -268,7 +269,7 @@
       "contagens": {
         "ncm": 10516
       },
-      "message": "Fonte verificada"
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
     },
     {
       "id": "nfe-cuf",
@@ -338,9 +339,9 @@
     {
       "id": "ptax",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "changes": {
-        "adicionados": 10,
+        "adicionados": 0,
         "removidos": 0,
         "alterados": 0
       },
@@ -421,7 +422,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 5
+      "consecutiveFailureDays": 6
     },
     {
       "datasetId": "csosn",
@@ -433,7 +434,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 31
+      "consecutiveFailureDays": 32
     },
     {
       "datasetId": "feriados",
@@ -445,7 +446,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 32
+      "consecutiveFailureDays": 33
     },
     {
       "datasetId": "inss",
@@ -457,7 +458,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 32
+      "consecutiveFailureDays": 33
     },
     {
       "datasetId": "irpf",
@@ -469,7 +470,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 32
+      "consecutiveFailureDays": 33
     },
     {
       "datasetId": "nbs",
@@ -481,7 +482,19 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 10
+      "consecutiveFailureDays": 11
+    },
+    {
+      "datasetId": "ncm",
+      "severity": "warning",
+      "status": "source_empty",
+      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
+      "endpoints": [
+        "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO"
+      ],
+      "retainedEmbeddedDataFrom": "2026-11-18",
+      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
+      "consecutiveFailureDays": 1
     },
     {
       "datasetId": "nfe-cuf",
@@ -493,7 +506,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 31
+      "consecutiveFailureDays": 32
     },
     {
       "datasetId": "portos",
@@ -506,16 +519,16 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 19
+      "consecutiveFailureDays": 20
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 2,
-    "totalAdicionados": 11,
+    "datasetsAlterados": 1,
+    "totalAdicionados": 1,
     "totalRemovidos": 1,
     "totalAlterados": 0,
-    "sourceAlerts": 8,
+    "sourceAlerts": 9,
     "criticalAlerts": 3
   }
 }
