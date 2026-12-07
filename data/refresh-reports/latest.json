@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-06T11:32:01.612342926+00:00",
+  "executadoEm": "2026-12-07T12:51:28.437825215+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -53,11 +53,11 @@
     {
       "id": "bancos",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "changes": {
         "adicionados": 0,
         "removidos": 0,
-        "alterados": 0
+        "alterados": 3
       },
       "contagens": {
         "bancos": 463
@@ -258,8 +258,7 @@
     },
     {
       "id": "ncm",
-      "status": "embedded_retained",
-      "sourceStatus": "source_empty",
+      "status": "ok",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -269,7 +268,7 @@
       "contagens": {
         "ncm": 10516
       },
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1"
+      "message": "Fonte verificada"
     },
     {
       "id": "nfe-cuf",
@@ -339,15 +338,15 @@
     {
       "id": "ptax",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "changes": {
         "adicionados": 0,
-        "removidos": 0,
+        "removidos": 10,
         "alterados": 0
       },
       "contagens": {
-        "cotacoes": 860,
-        "diasUteis": 86,
+        "cotacoes": 850,
+        "diasUteis": 85,
         "moedas": 10
       },
       "message": "Fonte verificada"
@@ -422,7 +421,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 6
+      "consecutiveFailureDays": 7
     },
     {
       "datasetId": "csosn",
@@ -434,7 +433,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 32
+      "consecutiveFailureDays": 33
     },
     {
       "datasetId": "feriados",
@@ -446,7 +445,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 33
+      "consecutiveFailureDays": 34
     },
     {
       "datasetId": "inss",
@@ -458,7 +457,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 33
+      "consecutiveFailureDays": 34
     },
     {
       "datasetId": "irpf",
@@ -470,7 +469,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 33
+      "consecutiveFailureDays": 34
     },
     {
       "datasetId": "nbs",
@@ -482,19 +481,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 11
-    },
-    {
-      "datasetId": "ncm",
-      "severity": "warning",
-      "status": "source_empty",
-      "message": "Dados embutidos preservados para as fontes com falha. parse error: expected value at line 1 column 1",
-      "endpoints": [
-        "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO"
-      ],
-      "retainedEmbeddedDataFrom": "2026-11-18",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 12
     },
     {
       "datasetId": "nfe-cuf",
@@ -506,7 +493,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 32
+      "consecutiveFailureDays": 33
     },
     {
       "datasetId": "portos",
@@ -519,16 +506,16 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 20
+      "consecutiveFailureDays": 21
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 1,
+    "datasetsAlterados": 3,
     "totalAdicionados": 1,
-    "totalRemovidos": 1,
-    "totalAlterados": 0,
-    "sourceAlerts": 9,
+    "totalRemovidos": 11,
+    "totalAlterados": 3,
+    "sourceAlerts": 8,
     "criticalAlerts": 3
   }
 }
