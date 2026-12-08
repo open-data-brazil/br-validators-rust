@@ -1,10 +1,5 @@
 {
   "datasetId": "anp-combustiveis",
-  "status": "source_unavailable",
-  "failureKind": "link_deprecated",
-  "primeiraFalhaEm": "2026-12-01",
-  "endpoints": [
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
-  ],
-  "mensagem": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+  "status": "ok",
+  "primeiraFalhaEm": null
 }
