@@ -6,6 +6,18 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ## [Unreleased]
 
+## [0.1.35] - 2026-12-11
+
+### Dados
+
+| Dataset | + | − | ~ | Capturado em |
+|---------|---|---|---|--------------|
+| ANP — Levantamento de Preços de Combustíveis (LPC) | 2394 | 2427 | 0 | 2026-12-11 |
+| Bacen STR Participants | 0 | 0 | 1 | 2026-12-11 |
+| Bacen PTAX Fechamento | 10 | 10 | 0 | 2026-12-11 |
+| Bacen SGS — Meta Selic (série 432) | 1 | 1 | 0 | 2026-12-11 |
+
+
 ## [0.1.34] - 2026-12-10
 
 ### Dados

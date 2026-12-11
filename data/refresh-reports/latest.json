@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-10T17:50:43.528979749+00:00",
+  "executadoEm": "2026-12-11T19:08:59.953013071+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -34,15 +34,15 @@
     {
       "id": "anp-combustiveis",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "changes": {
-        "adicionados": 0,
-        "removidos": 0,
+        "adicionados": 2394,
+        "removidos": 2427,
         "alterados": 0
       },
       "contagens": {
-        "municipios": 396,
-        "precosMedios": 2426,
+        "municipios": 391,
+        "precosMedios": 2393,
         "produtos": 7,
         "semanas": 1,
         "ufs": 27
@@ -420,7 +420,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 36
+      "consecutiveFailureDays": 37
     },
     {
       "datasetId": "feriados",
@@ -432,7 +432,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 37
+      "consecutiveFailureDays": 38
     },
     {
       "datasetId": "inss",
@@ -444,7 +444,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 37
+      "consecutiveFailureDays": 38
     },
     {
       "datasetId": "irpf",
@@ -456,7 +456,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 37
+      "consecutiveFailureDays": 38
     },
     {
       "datasetId": "nbs",
@@ -468,7 +468,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 15
+      "consecutiveFailureDays": 16
     },
     {
       "datasetId": "nfe-cuf",
@@ -480,7 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 36
+      "consecutiveFailureDays": 37
     },
     {
       "datasetId": "portos",
@@ -493,14 +493,14 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 24
+      "consecutiveFailureDays": 25
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 3,
-    "totalAdicionados": 11,
-    "totalRemovidos": 11,
+    "datasetsAlterados": 4,
+    "totalAdicionados": 2405,
+    "totalRemovidos": 2438,
     "totalAlterados": 1,
     "sourceAlerts": 7,
     "criticalAlerts": 2
