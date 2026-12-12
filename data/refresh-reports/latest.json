@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-11T19:08:59.953013071+00:00",
+  "executadoEm": "2026-12-12T17:52:05.770071348+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -34,10 +34,10 @@
     {
       "id": "anp-combustiveis",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "changes": {
-        "adicionados": 2394,
-        "removidos": 2427,
+        "adicionados": 0,
+        "removidos": 0,
         "alterados": 0
       },
       "contagens": {
@@ -52,11 +52,11 @@
     {
       "id": "bancos",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "changes": {
         "adicionados": 0,
         "removidos": 0,
-        "alterados": 1
+        "alterados": 0
       },
       "contagens": {
         "bancos": 464
@@ -164,7 +164,7 @@
         "pontosFacultativosFederais": 9,
         "portariaExtras": 2
       },
-      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request"
     },
     {
       "id": "incoterms",
@@ -194,7 +194,7 @@
         "anos": 1,
         "faixas": 4
       },
-      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabelas-de-contribuicao"
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request"
     },
     {
       "id": "irpf",
@@ -210,7 +210,7 @@
         "anos": 1,
         "faixas": 5
       },
-      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas"
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request"
     },
     {
       "id": "moedas",
@@ -243,7 +243,7 @@
     {
       "id": "nbs",
       "status": "embedded_retained",
-      "sourceStatus": "source_unavailable",
+      "sourceStatus": "source_blocked",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -253,7 +253,7 @@
       "contagens": {
         "nbs": 917
       },
-      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx"
+      "message": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: error sending request"
     },
     {
       "id": "ncm",
@@ -337,10 +337,10 @@
     {
       "id": "ptax",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "changes": {
-        "adicionados": 10,
-        "removidos": 10,
+        "adicionados": 0,
+        "removidos": 0,
         "alterados": 0
       },
       "contagens": {
@@ -420,55 +420,55 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 37
+      "consecutiveFailureDays": 38
     },
     {
       "datasetId": "feriados",
       "severity": "warning",
       "status": "embedded_retained",
-      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request",
       "endpoints": [
         "https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 38
+      "consecutiveFailureDays": 39
     },
     {
       "datasetId": "inss",
       "severity": "warning",
       "status": "embedded_retained",
-      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabelas-de-contribuicao",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request",
       "endpoints": [
         "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabelas-de-contribuicao"
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 38
+      "consecutiveFailureDays": 39
     },
     {
       "datasetId": "irpf",
       "severity": "warning",
       "status": "embedded_retained",
-      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: HTTP 403 at https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas",
+      "message": "Dados embutidos preservados para as fontes com falha. reference probe failed: source blocked or unreachable: error sending request",
       "endpoints": [
         "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas"
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 38
+      "consecutiveFailureDays": 39
     },
     {
       "datasetId": "nbs",
-      "severity": "critical",
-      "status": "source_unavailable",
-      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx",
+      "severity": "warning",
+      "status": "source_blocked",
+      "message": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: error sending request",
       "endpoints": [
         "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx"
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 16
+      "consecutiveFailureDays": 1
     },
     {
       "datasetId": "nfe-cuf",
@@ -480,7 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 37
+      "consecutiveFailureDays": 38
     },
     {
       "datasetId": "portos",
@@ -493,16 +493,16 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 25
+      "consecutiveFailureDays": 26
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 4,
-    "totalAdicionados": 2405,
-    "totalRemovidos": 2438,
-    "totalAlterados": 1,
+    "datasetsAlterados": 1,
+    "totalAdicionados": 1,
+    "totalRemovidos": 1,
+    "totalAlterados": 0,
     "sourceAlerts": 7,
-    "criticalAlerts": 2
+    "criticalAlerts": 1
   }
 }
