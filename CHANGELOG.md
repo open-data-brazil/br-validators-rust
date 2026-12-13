@@ -6,6 +6,15 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ## [Unreleased]
 
+## [0.1.37] - 2026-12-13
+
+### Dados
+
+| Dataset | + | − | ~ | Capturado em |
+|---------|---|---|---|--------------|
+| Bacen SGS — Meta Selic (série 432) | 1 | 1 | 0 | 2026-12-13 |
+
+
 ## [0.1.36] - 2026-12-12
 
 ### Dados
