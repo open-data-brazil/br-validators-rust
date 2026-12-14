@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-13T17:09:55.080663780+00:00",
+  "executadoEm": "2026-12-14T18:43:34.618900085+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -253,7 +253,7 @@
       "contagens": {
         "nbs": 917
       },
-      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx"
+      "message": "Dados embutidos preservados para as fontes com falha. missing credentials: HTTP 401"
     },
     {
       "id": "ncm",
@@ -337,10 +337,10 @@
     {
       "id": "ptax",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "changes": {
-        "adicionados": 0,
-        "removidos": 0,
+        "adicionados": 10,
+        "removidos": 10,
         "alterados": 0
       },
       "contagens": {
@@ -420,7 +420,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 39
+      "consecutiveFailureDays": 40
     },
     {
       "datasetId": "feriados",
@@ -432,7 +432,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 40
+      "consecutiveFailureDays": 41
     },
     {
       "datasetId": "inss",
@@ -444,7 +444,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 40
+      "consecutiveFailureDays": 41
     },
     {
       "datasetId": "irpf",
@@ -456,13 +456,13 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 40
+      "consecutiveFailureDays": 41
     },
     {
       "datasetId": "nbs",
       "severity": "warning",
       "status": "source_unavailable",
-      "message": "Dados embutidos preservados para as fontes com falha. link deprecated (HTTP 404) at https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx",
+      "message": "Dados embutidos preservados para as fontes com falha. missing credentials: HTTP 401",
       "endpoints": [
         "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_b-nbs2-lista_servico_nacional-snnfse.xlsx/@@download/file/ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe.xlsx"
       ],
@@ -480,7 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 39
+      "consecutiveFailureDays": 40
     },
     {
       "datasetId": "portos",
@@ -493,14 +493,14 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 27
+      "consecutiveFailureDays": 28
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 1,
-    "totalAdicionados": 1,
-    "totalRemovidos": 1,
+    "datasetsAlterados": 2,
+    "totalAdicionados": 11,
+    "totalRemovidos": 11,
     "totalAlterados": 0,
     "sourceAlerts": 7,
     "criticalAlerts": 1
