@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-14T18:43:34.618900085+00:00",
+  "executadoEm": "2026-12-15T22:46:44.618064431+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -420,7 +420,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 40
+      "consecutiveFailureDays": 41
     },
     {
       "datasetId": "feriados",
@@ -432,7 +432,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 41
+      "consecutiveFailureDays": 42
     },
     {
       "datasetId": "inss",
@@ -444,7 +444,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 41
+      "consecutiveFailureDays": 42
     },
     {
       "datasetId": "irpf",
@@ -456,7 +456,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 41
+      "consecutiveFailureDays": 42
     },
     {
       "datasetId": "nbs",
@@ -468,7 +468,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 2
     },
     {
       "datasetId": "nfe-cuf",
@@ -480,7 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 40
+      "consecutiveFailureDays": 41
     },
     {
       "datasetId": "portos",
@@ -493,7 +493,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 28
+      "consecutiveFailureDays": 29
     }
   ],
   "resumo": {
