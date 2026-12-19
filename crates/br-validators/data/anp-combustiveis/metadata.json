@@ -4,32 +4,32 @@
   "fonte": "ANP — resumo_semanal_lpc (municipal averages)",
   "endpoints": [
     "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-06_2026-12-12.xlsx"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-13_2026-12-19.xlsx"
   ],
-  "capturadoEm": "2026-12-11",
+  "capturadoEm": "2026-12-19",
   "contagens": {
-    "municipios": 391,
-    "precosMedios": 2393,
+    "municipios": 385,
+    "precosMedios": 2338,
     "produtos": 7,
     "semanas": 1,
     "ufs": 27
   },
   "alteracoes": {
-    "adicionados": 2394,
-    "removidos": 2427,
+    "adicionados": 2339,
+    "removidos": 2394,
     "alterados": 0,
-    "comparadoCom": "2026-11-04"
+    "comparadoCom": "2026-12-11"
   },
   "agendamento": "semanal",
   "arquivos": [
     {
       "path": "precos-medios.json",
-      "sha256": "d4317a715c19337b4357e86baa36e359fa7b94fc5393c92d93f6c2a9156c838e",
-      "bytes": 992302
+      "sha256": "3370d06b047e0c30380651a6b8858b755fdf36bd36c1ddf5abeac53d8d1a7e9d",
+      "bytes": 969827
     },
     {
       "path": "semanas.json",
-      "sha256": "69380e8ea0c637fcacf3e9b5003a6dead574f1de17e3c51a13c1a5e2246abdf9",
+      "sha256": "cb43538858fb8ec2d48c760a8ba606cd84248d5dacb96259ee0abf6b7cdcc311",
       "bytes": 64
     }
   ],
