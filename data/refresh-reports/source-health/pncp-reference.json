@@ -1,17 +1,5 @@
 {
   "datasetId": "pncp-reference",
-  "status": "source_blocked",
-  "failureKind": "source_blocked",
-  "primeiraFalhaEm": "2026-12-19",
-  "endpoints": [
-    "https://pncp.gov.br/api/pncp/v1/modalidades",
-    "https://pncp.gov.br/api/pncp/v1/amparos-legais",
-    "https://pncp.gov.br/api/pncp/v1/modos-disputas",
-    "https://pncp.gov.br/api/pncp/v1/tipos-instrumentos-convocatorios",
-    "https://pncp.gov.br/api/pncp/v1/tipos-instrumentos-cobranca",
-    "https://pncp.gov.br/api/pncp/v1/tipos-contratos",
-    "https://pncp.gov.br/api/pncp/v1/criterios-julgamentos",
-    "https://pncp.gov.br/api/pncp/v1/fontes-orcamentarias"
-  ],
-  "mensagem": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: error sending request"
+  "status": "ok",
+  "primeiraFalhaEm": null
 }

@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-19T08:58:27.691306411+00:00",
+  "executadoEm": "2026-12-21T10:13:34.685295862+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -34,10 +34,10 @@
     {
       "id": "anp-combustiveis",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "changes": {
-        "adicionados": 2339,
-        "removidos": 2394,
+        "adicionados": 0,
+        "removidos": 0,
         "alterados": 0
       },
       "contagens": {
@@ -300,8 +300,7 @@
     },
     {
       "id": "pncp-reference",
-      "status": "embedded_retained",
-      "sourceStatus": "source_blocked",
+      "status": "ok",
       "changed": false,
       "changes": {
         "adicionados": 0,
@@ -318,7 +317,7 @@
         "tipos-instrumentos-cobranca": 1,
         "tipos-instrumentos-convocatorios": 5
       },
-      "message": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: error sending request"
+      "message": "Fonte verificada"
     },
     {
       "id": "portos",
@@ -340,13 +339,13 @@
       "status": "ok",
       "changed": true,
       "changes": {
-        "adicionados": 10,
-        "removidos": 0,
+        "adicionados": 0,
+        "removidos": 10,
         "alterados": 0
       },
       "contagens": {
-        "cotacoes": 860,
-        "diasUteis": 86,
+        "cotacoes": 850,
+        "diasUteis": 85,
         "moedas": 10
       },
       "message": "Fonte verificada"
@@ -356,8 +355,8 @@
       "status": "ok",
       "changed": true,
       "changes": {
-        "adicionados": 1,
-        "removidos": 1,
+        "adicionados": 2,
+        "removidos": 2,
         "alterados": 0
       },
       "contagens": {
@@ -421,7 +420,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 45
+      "consecutiveFailureDays": 47
     },
     {
       "datasetId": "feriados",
@@ -433,7 +432,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 46
+      "consecutiveFailureDays": 48
     },
     {
       "datasetId": "inss",
@@ -445,7 +444,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 46
+      "consecutiveFailureDays": 48
     },
     {
       "datasetId": "irpf",
@@ -457,7 +456,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 46
+      "consecutiveFailureDays": 48
     },
     {
       "datasetId": "nbs",
@@ -469,7 +468,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 6
+      "consecutiveFailureDays": 8
     },
     {
       "datasetId": "nfe-cuf",
@@ -481,26 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 45
-    },
-    {
-      "datasetId": "pncp-reference",
-      "severity": "warning",
-      "status": "source_blocked",
-      "message": "Dados embutidos preservados para as fontes com falha. source blocked or unreachable: error sending request",
-      "endpoints": [
-        "https://pncp.gov.br/api/pncp/v1/modalidades",
-        "https://pncp.gov.br/api/pncp/v1/amparos-legais",
-        "https://pncp.gov.br/api/pncp/v1/modos-disputas",
-        "https://pncp.gov.br/api/pncp/v1/tipos-instrumentos-convocatorios",
-        "https://pncp.gov.br/api/pncp/v1/tipos-instrumentos-cobranca",
-        "https://pncp.gov.br/api/pncp/v1/tipos-contratos",
-        "https://pncp.gov.br/api/pncp/v1/criterios-julgamentos",
-        "https://pncp.gov.br/api/pncp/v1/fontes-orcamentarias"
-      ],
-      "retainedEmbeddedDataFrom": "2026-11-17",
-      "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 47
     },
     {
       "datasetId": "portos",
@@ -513,16 +493,16 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 33
+      "consecutiveFailureDays": 35
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 3,
-    "totalAdicionados": 2350,
-    "totalRemovidos": 2395,
+    "datasetsAlterados": 2,
+    "totalAdicionados": 2,
+    "totalRemovidos": 12,
     "totalAlterados": 0,
-    "sourceAlerts": 8,
+    "sourceAlerts": 7,
     "criticalAlerts": 1
   }
 }
