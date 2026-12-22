@@ -6,6 +6,16 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ## [Unreleased]
 
+## [0.1.44] - 2026-12-22
+
+### Dados
+
+| Dataset | + | − | ~ | Capturado em |
+|---------|---|---|---|--------------|
+| Bacen PTAX Fechamento | 10 | 10 | 0 | 2026-12-22 |
+| Bacen SGS — Meta Selic (série 432) | 1 | 1 | 0 | 2026-12-22 |
+
+
 ## [0.1.43] - 2026-12-21
 
 ### Dados
