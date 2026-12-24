@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-23T09:41:17.999469616+00:00",
+  "executadoEm": "2026-12-24T09:56:33.382306481+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -52,14 +52,14 @@
     {
       "id": "bancos",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "changes": {
         "adicionados": 0,
-        "removidos": 0,
-        "alterados": 0
+        "removidos": 1,
+        "alterados": 1
       },
       "contagens": {
-        "bancos": 464
+        "bancos": 463
       },
       "message": "Fonte verificada"
     },
@@ -420,7 +420,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 49
+      "consecutiveFailureDays": 50
     },
     {
       "datasetId": "feriados",
@@ -432,7 +432,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 50
+      "consecutiveFailureDays": 51
     },
     {
       "datasetId": "inss",
@@ -444,7 +444,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 50
+      "consecutiveFailureDays": 51
     },
     {
       "datasetId": "irpf",
@@ -456,7 +456,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 50
+      "consecutiveFailureDays": 51
     },
     {
       "datasetId": "nbs",
@@ -468,7 +468,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 10
+      "consecutiveFailureDays": 11
     },
     {
       "datasetId": "nfe-cuf",
@@ -480,7 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 49
+      "consecutiveFailureDays": 50
     },
     {
       "datasetId": "portos",
@@ -493,15 +493,15 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 37
+      "consecutiveFailureDays": 38
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
-    "datasetsAlterados": 2,
+    "datasetsAlterados": 3,
     "totalAdicionados": 11,
-    "totalRemovidos": 11,
-    "totalAlterados": 0,
+    "totalRemovidos": 12,
+    "totalAlterados": 1,
     "sourceAlerts": 7,
     "criticalAlerts": 1
   }
