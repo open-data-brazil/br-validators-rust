@@ -8,7 +8,7 @@
     "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarGraficoPorId&hdOidSeriesSelecionadas=432",
     "https://www.bcb.gov.br/controleinflacao/copom"
   ],
-  "capturadoEm": "2026-12-26",
+  "capturadoEm": "2026-12-27",
   "contagens": {
     "dias": 90,
     "observacoes": 90
@@ -17,13 +17,13 @@
     "adicionados": 1,
     "removidos": 1,
     "alterados": 0,
-    "comparadoCom": "2026-12-25"
+    "comparadoCom": "2026-12-26"
   },
   "agendamento": "diario",
   "arquivos": [
     {
       "path": "selic.json",
-      "sha256": "d05fdd6d85b44df54cf152e879280d4e4acf6a363d1dbcc5981a59372177ca18",
+      "sha256": "abd583e69101b3098d502f31fc880c17b883953b82e97bbe548de35017c6bd57",
       "bytes": 4863
     }
   ],
