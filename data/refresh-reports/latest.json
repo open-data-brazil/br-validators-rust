@@ -1,5 +1,5 @@
 {
-  "executadoEm": "2026-12-28T10:59:06.582401433+00:00",
+  "executadoEm": "2026-12-29T10:33:29.354809727+00:00",
   "datasets": [
     {
       "id": "ibge",
@@ -339,7 +339,7 @@
       "status": "ok",
       "changed": true,
       "changes": {
-        "adicionados": 0,
+        "adicionados": 10,
         "removidos": 10,
         "alterados": 0
       },
@@ -420,7 +420,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-27",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 54
+      "consecutiveFailureDays": 55
     },
     {
       "datasetId": "feriados",
@@ -432,7 +432,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-23",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 55
+      "consecutiveFailureDays": 56
     },
     {
       "datasetId": "inss",
@@ -444,7 +444,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 55
+      "consecutiveFailureDays": 56
     },
     {
       "datasetId": "irpf",
@@ -456,7 +456,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 55
+      "consecutiveFailureDays": 56
     },
     {
       "datasetId": "nbs",
@@ -468,7 +468,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 15
+      "consecutiveFailureDays": 16
     },
     {
       "datasetId": "nfe-cuf",
@@ -480,7 +480,7 @@
       ],
       "retainedEmbeddedDataFrom": "2026-06-26",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 54
+      "consecutiveFailureDays": 55
     },
     {
       "datasetId": "portos",
@@ -493,13 +493,13 @@
       ],
       "retainedEmbeddedDataFrom": "2026-11-04",
       "documentationAction": "Consultar docs/DATA-SOURCE-MAINTENANCE.md",
-      "consecutiveFailureDays": 42
+      "consecutiveFailureDays": 43
     }
   ],
   "resumo": {
     "datasetsVerificados": 27,
     "datasetsAlterados": 2,
-    "totalAdicionados": 1,
+    "totalAdicionados": 11,
     "totalRemovidos": 11,
     "totalAlterados": 0,
     "sourceAlerts": 7,
