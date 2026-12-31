@@ -2463,4 +2463,11 @@ Testing search_cnaes ... Success
   - Tipografia da sidebar aprimorada: largura expandida para 280px, fontes aumentadas para 15px (0.9375rem) com peso 600 em cor de alto contraste, e item ativo em destaque com fundo tinted (`var(--tint-blue)`), borda de destaque e barra indicadora lateral de 4px.
   - Testes E2E do Playwright (5/5) e linter 100% aprovados, exportação estática validada e deploy verificado em produção no GitHub Pages.
 
+## Bateria de validação compartilhada
+
+- `tools/battery/cases.json` com 251 casos em 5 categorias (documentos, contato, fiscal-financeiro, plataforma e datasets), cobrindo todos os 27 UFs de RG e inscrição estadual, as 17 gerações, 5 chaves PIX, boleto/arrecadação, BR Code, APIs de plataforma e lookups/cálculos dos datasets.
+- Runner Rust em `crates/br-validators/tests/battery.rs` (`cargo test -p br-validators --all-features --test battery`) e runner TypeScript em `tools/battery/run.mjs`, ambos lendo o mesmo catálogo; instruções em `tools/battery/README.md`.
+- Datasets de janela móvel (SELIC e PTAX) usam registro mais recente no positivo e datas antigas no negativo para resistir ao refresh diário.
+- Verificação: bateria Rust 251/251 e bateria JS 251/251 contra o `@br-validators/core` construído a partir de `reference/br-validators` (clone read-only preservado sem alterações).
+
 
