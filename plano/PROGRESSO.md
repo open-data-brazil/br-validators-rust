@@ -2471,3 +2471,13 @@ Testing search_cnaes ... Success
 - Verificação: bateria Rust 251/251 e bateria JS 251/251 contra o `@br-validators/core` construído a partir de `reference/br-validators` (clone read-only preservado sem alterações).
 
 
+
+## Melhorias de engenharia (2026-12-31)
+
+- README corrigido (exemplos de CNPJ/formatação, handler web, plataforma e BR Code) com teste executável `tests/readme_examples.rs`.
+- Documentação de lacunas de dados (`docs/COVERAGE-GAPS.md`) e catálogo estável de códigos de erro (`docs/ERROR-CODES.md`) com teste `tests/error_codes.rs`.
+- Bateria ampliada para 253 casos (boleto arrecadação via `validate_boleto` e `detect`), espelhada no repositório TypeScript com etapa de CI.
+- Testes de orçamento de desempenho (`tests/performance_budgets.rs`) e smoke de benchmarks no CI.
+- Fuzzing ampliado para CPF, CNPJ, NF-e, PIX e telefone (10 alvos no total).
+- CI com cobertura mínima de 85% (`cargo-llvm-cov`), `cargo-semver-checks` em PR e etapa explícita da bateria.
+- Release com SBOM SPDX e atestação de proveniência (`actions/attest-build-provenance`).

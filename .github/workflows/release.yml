@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tag: { description: 'Tag existente vMAJOR.MINOR.PATCH', type: string, required: true }
-permissions: { contents: write }
+permissions: { contents: write, attestations: write, id-token: write }
 concurrency: { group: 'release-${{ inputs.tag || github.ref_name }}', cancel-in-progress: false }
 defaults:
   run: { shell: bash }
@@ -121,12 +121,28 @@ jobs:
         run: |
           cargo run --locked --release -p br-data-bot -- bundle --out dist
           cargo run --locked --release -p br-data-bot -- release-notes --tag "$TAG" > dist/RELEASE_NOTES.md
+      - name: Gerar SBOM (SPDX)
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/br-validators-sbom.spdx.json
+          upload-artifact: false
       - name: Conferir checksums de todos os assets
         working-directory: dist
         run: |
           sha256sum br-validators-* >> SHA256SUMS
           LC_ALL=C sort -k2 SHA256SUMS -o SHA256SUMS
           sha256sum -c SHA256SUMS
+      - name: Atestar artefatos da release
+        uses: actions/attest-build-provenance@96b4a1ef7235a096b17240c259729fdd70c83d45 # v2
+        with:
+          subject-path: |
+            dist/br-validators-*
+            dist/br-data-*
+            dist/catalog.json
+            dist/SHA256SUMS
+            dist/data/*.json
       - name: Publicar GitHub Release
         run: |
           assets=(dist/catalog.json dist/SHA256SUMS dist/br-data-*.tar.gz dist/br-data-*.zip dist/data/*.json dist/br-validators-*)
