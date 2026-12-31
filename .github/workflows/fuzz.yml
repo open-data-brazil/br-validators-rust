@@ -20,9 +20,14 @@ jobs:
         target:
           - brcode
           - boleto
+          - cnpj
+          - cpf
           - detect
           - inscricao_estadual
+          - nfe
+          - pix
           - processo_judicial
+          - telefone
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly

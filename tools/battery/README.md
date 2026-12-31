@@ -1,8 +1,8 @@
 # Bateria de validação compartilhada
 
 `cases.json` reúne casos executáveis que cobrem os mesmos pontos no port Rust e no
-`@br-validators/core` (TypeScript): documentos, contato, fiscal/financeiro, APIs de
-plataforma e datasets de referência. Cada caso declara a entrada, as opções e o
+`@br-validators/core` (TypeScript): `documents`, `contact`, `fiscal-financial`,
+`platform` e `datasets`. Cada caso declara a entrada, as opções e o
 resultado esperado; os dois runners falham em caso de divergência e também em caso de
 `kind` ou `subject` desconhecido.
 

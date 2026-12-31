@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "cpf-canonico",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cpf",
       "input": "12345678909",
@@ -14,7 +14,7 @@
     },
     {
       "id": "cpf-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cpf",
       "input": "123.456.789-09",
@@ -26,7 +26,7 @@
     },
     {
       "id": "cpf-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cpf",
       "input": "12345678900",
@@ -37,7 +37,7 @@
     },
     {
       "id": "cpf-repetido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cpf",
       "input": "11111111111",
@@ -48,7 +48,7 @@
     },
     {
       "id": "cnpj-numerico",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnpj",
       "input": "11222333000181",
@@ -60,7 +60,7 @@
     },
     {
       "id": "cnpj-numerico-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnpj",
       "input": "11.222.333/0001-81",
@@ -72,7 +72,7 @@
     },
     {
       "id": "cnpj-alfanumerico",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnpj",
       "input": "12ABC34501DE35",
@@ -84,7 +84,7 @@
     },
     {
       "id": "cnpj-alfanumerico-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnpj",
       "input": "12.ABC.345/01DE-35",
@@ -96,7 +96,7 @@
     },
     {
       "id": "cnpj-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnpj",
       "input": "11222333000182",
@@ -107,7 +107,7 @@
     },
     {
       "id": "cnpj-repetido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnpj",
       "input": "00000000000000",
@@ -118,7 +118,7 @@
     },
     {
       "id": "cnh-valida",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnh",
       "input": "62472927637",
@@ -130,7 +130,7 @@
     },
     {
       "id": "cnh-mascarada",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnh",
       "input": "624.729.276-37",
@@ -142,7 +142,7 @@
     },
     {
       "id": "cnh-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnh",
       "input": "46190476839",
@@ -153,7 +153,7 @@
     },
     {
       "id": "rg-ac",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456",
@@ -167,7 +167,7 @@
     },
     {
       "id": "rg-al",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "1234567",
@@ -181,7 +181,7 @@
     },
     {
       "id": "rg-am",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -195,7 +195,7 @@
     },
     {
       "id": "rg-ap",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -209,7 +209,7 @@
     },
     {
       "id": "rg-ba",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "1234567800",
@@ -223,7 +223,7 @@
     },
     {
       "id": "rg-ce",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -237,7 +237,7 @@
     },
     {
       "id": "rg-df",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "1234567",
@@ -251,7 +251,7 @@
     },
     {
       "id": "rg-es",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -265,7 +265,7 @@
     },
     {
       "id": "rg-go",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -279,7 +279,7 @@
     },
     {
       "id": "rg-ma",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -293,7 +293,7 @@
     },
     {
       "id": "rg-mg",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "27998111",
@@ -307,7 +307,7 @@
     },
     {
       "id": "rg-ms",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -321,7 +321,7 @@
     },
     {
       "id": "rg-mt",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -335,7 +335,7 @@
     },
     {
       "id": "rg-pa",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -349,7 +349,7 @@
     },
     {
       "id": "rg-pb",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -363,7 +363,7 @@
     },
     {
       "id": "rg-pe",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -377,7 +377,7 @@
     },
     {
       "id": "rg-pi",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -391,7 +391,7 @@
     },
     {
       "id": "rg-pr",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "12345678",
@@ -405,7 +405,7 @@
     },
     {
       "id": "rg-rj",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "27998111",
@@ -419,7 +419,7 @@
     },
     {
       "id": "rg-rn",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -433,7 +433,7 @@
     },
     {
       "id": "rg-ro",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -447,7 +447,7 @@
     },
     {
       "id": "rg-rr",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -461,7 +461,7 @@
     },
     {
       "id": "rg-rs",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "1234567890",
@@ -475,7 +475,7 @@
     },
     {
       "id": "rg-sc",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -489,7 +489,7 @@
     },
     {
       "id": "rg-se",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -503,7 +503,7 @@
     },
     {
       "id": "rg-sp",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "120300011",
@@ -517,7 +517,7 @@
     },
     {
       "id": "rg-to",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "123456789",
@@ -531,7 +531,7 @@
     },
     {
       "id": "rg-sp-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "rg",
       "input": "120300012",
@@ -544,7 +544,7 @@
     },
     {
       "id": "pis-valido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "pis-pasep",
       "input": "10027230888",
@@ -556,7 +556,7 @@
     },
     {
       "id": "pis-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "pis-pasep",
       "input": "100.27230.88-8",
@@ -568,7 +568,7 @@
     },
     {
       "id": "pis-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "pis-pasep",
       "input": "10027230889",
@@ -579,7 +579,7 @@
     },
     {
       "id": "cnis-valido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnis",
       "input": "10027230888",
@@ -591,7 +591,7 @@
     },
     {
       "id": "cnis-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnis",
       "input": "100.27230.88-8",
@@ -603,7 +603,7 @@
     },
     {
       "id": "cnis-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "cnis",
       "input": "10027230889",
@@ -614,7 +614,7 @@
     },
     {
       "id": "titulo-valido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "titulo-eleitor",
       "input": "004356870906",
@@ -626,7 +626,7 @@
     },
     {
       "id": "titulo-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "titulo-eleitor",
       "input": "0043 5687 0906",
@@ -638,7 +638,7 @@
     },
     {
       "id": "titulo-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "titulo-eleitor",
       "input": "004356870907",
@@ -649,7 +649,7 @@
     },
     {
       "id": "processo-valido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "processo-judicial",
       "input": "00001003420089210000",
@@ -661,7 +661,7 @@
     },
     {
       "id": "processo-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "processo-judicial",
       "input": "0000100-34.2008.9.21.0000",
@@ -673,7 +673,7 @@
     },
     {
       "id": "processo-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "processo-judicial",
       "input": "0000100-15.2008.9.21.0000",
@@ -684,7 +684,7 @@
     },
     {
       "id": "renavam-valido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "renavam",
       "input": "63977791104",
@@ -696,7 +696,7 @@
     },
     {
       "id": "renavam-mascarado",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "renavam",
       "input": "7217642641-5",
@@ -708,7 +708,7 @@
     },
     {
       "id": "renavam-dv-invalido",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "renavam",
       "input": "63977791105",
@@ -719,7 +719,7 @@
     },
     {
       "id": "placa-legada",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "placa",
       "input": "ABC1234",
@@ -731,7 +731,7 @@
     },
     {
       "id": "placa-legada-mascarada",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "placa",
       "input": "ABC-1234",
@@ -743,7 +743,7 @@
     },
     {
       "id": "placa-mercosul",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "placa",
       "input": "ABC1D23",
@@ -755,7 +755,7 @@
     },
     {
       "id": "placa-invalida",
-      "category": "documentos",
+      "category": "documents",
       "kind": "validate",
       "subject": "placa",
       "input": "abc",
@@ -766,7 +766,7 @@
     },
     {
       "id": "cep-valido",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "cep",
       "input": "01310100",
@@ -778,7 +778,7 @@
     },
     {
       "id": "cep-mascarado",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "cep",
       "input": "01310-100",
@@ -790,7 +790,7 @@
     },
     {
       "id": "cep-outro",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "cep",
       "input": "20040020",
@@ -802,7 +802,7 @@
     },
     {
       "id": "cep-invalido",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "cep",
       "input": "1234567",
@@ -813,7 +813,7 @@
     },
     {
       "id": "telefone-celular",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "telefone",
       "input": "11999999999",
@@ -825,7 +825,7 @@
     },
     {
       "id": "telefone-celular-mascarado",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "telefone",
       "input": "(11) 99999-9999",
@@ -837,7 +837,7 @@
     },
     {
       "id": "telefone-fixo",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "telefone",
       "input": "1133333333",
@@ -849,7 +849,7 @@
     },
     {
       "id": "telefone-fixo-mascarado",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "telefone",
       "input": "(11) 3333-3333",
@@ -861,7 +861,7 @@
     },
     {
       "id": "telefone-ddd-invalido",
-      "category": "contato",
+      "category": "contact",
       "kind": "validate",
       "subject": "telefone",
       "input": "20999999999",
@@ -872,7 +872,7 @@
     },
     {
       "id": "nfe-valida",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "nfe-chave",
       "input": "52060433009911002506550120000007800267301615",
@@ -884,7 +884,7 @@
     },
     {
       "id": "nfe-mascarada",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "nfe-chave",
       "input": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
@@ -896,7 +896,7 @@
     },
     {
       "id": "nfe-dv-invalido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "nfe-chave",
       "input": "52060433009911002506550120000007800267301610",
@@ -907,7 +907,7 @@
     },
     {
       "id": "ie-ac",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "0113253877910",
@@ -921,7 +921,7 @@
     },
     {
       "id": "ie-al",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "248682954",
@@ -935,7 +935,7 @@
     },
     {
       "id": "ie-am",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "917050150",
@@ -949,7 +949,7 @@
     },
     {
       "id": "ie-ap",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "039045820",
@@ -963,7 +963,7 @@
     },
     {
       "id": "ie-ba",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "63984300",
@@ -977,7 +977,7 @@
     },
     {
       "id": "ie-ce",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "836182316",
@@ -991,7 +991,7 @@
     },
     {
       "id": "ie-df",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "0730000100109",
@@ -1005,7 +1005,7 @@
     },
     {
       "id": "ie-es",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "463921810",
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "ie-go",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "112237118",
@@ -1033,7 +1033,7 @@
     },
     {
       "id": "ie-ma",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "123517680",
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "ie-mg",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "2490944173923",
@@ -1061,7 +1061,7 @@
     },
     {
       "id": "ie-ms",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "282570926",
@@ -1075,7 +1075,7 @@
     },
     {
       "id": "ie-mt",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "00130000019",
@@ -1089,7 +1089,7 @@
     },
     {
       "id": "ie-pa",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "153662476",
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "ie-pb",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "312029063",
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "ie-pe",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "064970639",
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "ie-pi",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "465180426",
@@ -1145,7 +1145,7 @@
     },
     {
       "id": "ie-pr",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "0031595584",
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "ie-rj",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "06540481",
@@ -1173,7 +1173,7 @@
     },
     {
       "id": "ie-rn",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "204502292",
@@ -1187,7 +1187,7 @@
     },
     {
       "id": "ie-ro",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "39206839474860",
@@ -1201,7 +1201,7 @@
     },
     {
       "id": "ie-rr",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "247681047",
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "ie-rs",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "3288345503",
@@ -1229,7 +1229,7 @@
     },
     {
       "id": "ie-sc",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "632480718",
@@ -1243,7 +1243,7 @@
     },
     {
       "id": "ie-se",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "826594042",
@@ -1257,7 +1257,7 @@
     },
     {
       "id": "ie-sp",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "110042490114",
@@ -1271,7 +1271,7 @@
     },
     {
       "id": "ie-to",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "27035910938",
@@ -1285,7 +1285,7 @@
     },
     {
       "id": "ie-sp-dv-invalido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual",
       "input": "110042490115",
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "ie-rural-valida",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual-produtor-rural",
       "input": "P011004243002",
@@ -1310,7 +1310,7 @@
     },
     {
       "id": "ie-rural-mascarada",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual-produtor-rural",
       "input": "P-01100424.3/002",
@@ -1322,7 +1322,7 @@
     },
     {
       "id": "ie-rural-invalida",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "inscricao-estadual-produtor-rural",
       "input": "P011004244002",
@@ -1333,7 +1333,7 @@
     },
     {
       "id": "pix-cpf",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "12345678909",
@@ -1345,7 +1345,7 @@
     },
     {
       "id": "pix-cpf-mascarado",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "123.456.789-09",
@@ -1357,7 +1357,7 @@
     },
     {
       "id": "pix-cnpj",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "11222333000181",
@@ -1369,7 +1369,7 @@
     },
     {
       "id": "pix-cnpj-alfanumerico",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "12ABC34501DE35",
@@ -1381,7 +1381,7 @@
     },
     {
       "id": "pix-email",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "pix@bcb.gov.br",
@@ -1393,7 +1393,7 @@
     },
     {
       "id": "pix-telefone",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "+5510998765432",
@@ -1405,7 +1405,7 @@
     },
     {
       "id": "pix-evp",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "123e4567-e89b-12d3-a456-426655440000",
@@ -1417,7 +1417,7 @@
     },
     {
       "id": "pix-invalida",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "pix",
       "input": "abc",
@@ -1428,7 +1428,7 @@
     },
     {
       "id": "brcode-valido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "brcode",
       "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
@@ -1440,7 +1440,7 @@
     },
     {
       "id": "brcode-crc-invalido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "brcode",
       "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3E",
@@ -1451,7 +1451,7 @@
     },
     {
       "id": "boleto-linha",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto",
       "input": "03399.02579 08991.834006 71742.301014 6 14500000099668",
@@ -1463,7 +1463,7 @@
     },
     {
       "id": "boleto-linha-canonica",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto",
       "input": "03399025790899183400671742301014614500000099668",
@@ -1475,7 +1475,7 @@
     },
     {
       "id": "boleto-codigo-barras",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto",
       "input": "03396145000000996689025708991834007174230101",
@@ -1486,8 +1486,20 @@
       }
     },
     {
+      "id": "boleto-arrecadacao-via-boleto",
+      "category": "fiscal-financial",
+      "kind": "validate",
+      "subject": "boleto",
+      "input": "846300000003812345678906123456789015234567890129",
+      "opts": {},
+      "expect": {
+        "ok": true,
+        "value": "846300000003812345678906123456789015234567890129"
+      }
+    },
+    {
       "id": "boleto-dv-invalido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto",
       "input": "03399025790899183400671742301014614500000099667",
@@ -1498,7 +1510,7 @@
     },
     {
       "id": "arrecadacao-codigo",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto-arrecadacao",
       "input": "84630000000812345678901234567890123456789012",
@@ -1510,7 +1522,7 @@
     },
     {
       "id": "arrecadacao-mascarado",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto-arrecadacao",
       "input": "84630000000 381234567890 612345678901 523456789012 9",
@@ -1522,7 +1534,7 @@
     },
     {
       "id": "arrecadacao-invalida",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "boleto-arrecadacao",
       "input": "01230067896",
@@ -1533,7 +1545,7 @@
     },
     {
       "id": "cartao-visa",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "cartao-credito",
       "input": "4111111111111111",
@@ -1545,7 +1557,7 @@
     },
     {
       "id": "cartao-visa-mascarado",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "cartao-credito",
       "input": "4111 1111 1111 1111",
@@ -1557,7 +1569,7 @@
     },
     {
       "id": "cartao-mastercard",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "cartao-credito",
       "input": "5555555555554444",
@@ -1569,7 +1581,7 @@
     },
     {
       "id": "cartao-luhn-invalido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "cartao-credito",
       "input": "79927398710",
@@ -1580,7 +1592,7 @@
     },
     {
       "id": "ean-13",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "ean",
       "input": "4006381333931",
@@ -1592,7 +1604,7 @@
     },
     {
       "id": "ean-13-mascarado",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "ean",
       "input": "4 006381 333931",
@@ -1604,7 +1616,7 @@
     },
     {
       "id": "ean-8",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "ean",
       "input": "96385074",
@@ -1616,7 +1628,7 @@
     },
     {
       "id": "ean-dv-invalido",
-      "category": "fiscal-financeiro",
+      "category": "fiscal-financial",
       "kind": "validate",
       "subject": "ean",
       "input": "4006381333930",
@@ -1627,7 +1639,7 @@
     },
     {
       "id": "detect-cpf",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "123.456.789-09",
       "opts": {},
@@ -1638,7 +1650,7 @@
     },
     {
       "id": "detect-cnpj-alfanumerico",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "12.ABC.345/01DE-35",
       "opts": {},
@@ -1649,7 +1661,7 @@
     },
     {
       "id": "detect-placa",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "ABC1D23",
       "opts": {},
@@ -1660,7 +1672,7 @@
     },
     {
       "id": "detect-cep",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "01310-100",
       "opts": {},
@@ -1671,7 +1683,7 @@
     },
     {
       "id": "detect-telefone",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "(11) 99999-9999",
       "opts": {},
@@ -1682,7 +1694,7 @@
     },
     {
       "id": "detect-pix-email",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "pix@bcb.gov.br",
       "opts": {},
@@ -1692,8 +1704,19 @@
       }
     },
     {
+      "id": "detect-boleto-arrecadacao",
+      "category": "platform",
+      "kind": "detect",
+      "input": "846300000003812345678906123456789015234567890129",
+      "opts": {},
+      "expect": {
+        "ok": true,
+        "type": "boleto"
+      }
+    },
+    {
       "id": "detect-desconhecido",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "detect",
       "input": "xpto-???",
       "opts": {},
@@ -1704,7 +1727,7 @@
     },
     {
       "id": "mask-cpf",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "cpf",
       "input": "12345678909",
@@ -1716,7 +1739,7 @@
     },
     {
       "id": "mask-cnpj-alfanumerico",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "cnpj",
       "input": "12ABC34501DE35",
@@ -1728,7 +1751,7 @@
     },
     {
       "id": "mask-cep",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "cep",
       "input": "01310100",
@@ -1740,7 +1763,7 @@
     },
     {
       "id": "mask-placa",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "placa",
       "input": "ABC1234",
@@ -1752,7 +1775,7 @@
     },
     {
       "id": "mask-telefone",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "telefone",
       "input": "11999999999",
@@ -1764,7 +1787,7 @@
     },
     {
       "id": "mask-ie-sp",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "inscricao-estadual",
       "input": "110042490114",
@@ -1778,7 +1801,7 @@
     },
     {
       "id": "mask-cpf-invalido",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "mask",
       "subject": "cpf",
       "input": "12345678900",
@@ -1789,7 +1812,7 @@
     },
     {
       "id": "sanitize-cnpj",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "sanitize",
       "subject": "cnpj",
       "input": " 12.abc.345/01de-35 ",
@@ -1801,7 +1824,7 @@
     },
     {
       "id": "sanitize-cpf",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "sanitize",
       "subject": "cpf",
       "input": " 123.456.789-09 ",
@@ -1813,7 +1836,7 @@
     },
     {
       "id": "sanitize-placa",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "sanitize",
       "subject": "placa",
       "input": " abc-1234 ",
@@ -1825,7 +1848,7 @@
     },
     {
       "id": "sanitize-cpf-invalido",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "sanitize",
       "subject": "cpf",
       "input": "12345678900",
@@ -1836,7 +1859,7 @@
     },
     {
       "id": "compare-cpf-mascara",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "compare",
       "subject": "cpf",
       "input": "123.456.789-09",
@@ -1848,7 +1871,7 @@
     },
     {
       "id": "compare-cpf-diferente",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "compare",
       "subject": "cpf",
       "input": "12345678909",
@@ -1860,7 +1883,7 @@
     },
     {
       "id": "compare-cnpj-caixa",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "compare",
       "subject": "cnpj",
       "input": "12.abc.345/01de-35",
@@ -1872,7 +1895,7 @@
     },
     {
       "id": "compare-cep-diferente",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "compare",
       "subject": "cep",
       "input": "01310100",
@@ -1884,7 +1907,7 @@
     },
     {
       "id": "batch-cpf",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "batch",
       "subject": "cpf",
       "inputs": [
@@ -1902,7 +1925,7 @@
     },
     {
       "id": "diff-cpf-dv",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "diff",
       "subject": "cpf",
       "input": "12345678909",
@@ -1917,7 +1940,7 @@
     },
     {
       "id": "diff-cep-sufixo",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "diff",
       "subject": "cep",
       "input": "01310100",
@@ -1932,7 +1955,7 @@
     },
     {
       "id": "diff-cpf-igual",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "diff",
       "subject": "cpf",
       "input": "123.456.789-09",
@@ -1945,7 +1968,7 @@
     },
     {
       "id": "generate-cpf",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cpf",
       "opts": {
@@ -1957,7 +1980,7 @@
     },
     {
       "id": "generate-cnpj-numerico",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cnpj",
       "opts": {
@@ -1970,7 +1993,7 @@
     },
     {
       "id": "generate-cnpj-alfanumerico",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cnpj",
       "opts": {
@@ -1983,7 +2006,7 @@
     },
     {
       "id": "generate-cep",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cep",
       "opts": {
@@ -1995,7 +2018,7 @@
     },
     {
       "id": "generate-placa-legada",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "placa",
       "opts": {
@@ -2008,7 +2031,7 @@
     },
     {
       "id": "generate-placa-mercosul",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "placa",
       "opts": {
@@ -2021,7 +2044,7 @@
     },
     {
       "id": "generate-pis-pasep",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "pis-pasep",
       "opts": {
@@ -2033,7 +2056,7 @@
     },
     {
       "id": "generate-renavam",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "renavam",
       "opts": {
@@ -2045,7 +2068,7 @@
     },
     {
       "id": "generate-cnh",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cnh",
       "opts": {
@@ -2057,7 +2080,7 @@
     },
     {
       "id": "generate-telefone-celular",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "telefone",
       "opts": {
@@ -2070,7 +2093,7 @@
     },
     {
       "id": "generate-telefone-fixo",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "telefone",
       "opts": {
@@ -2083,7 +2106,7 @@
     },
     {
       "id": "generate-cartao-visa",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cartao-credito",
       "opts": {
@@ -2096,7 +2119,7 @@
     },
     {
       "id": "generate-cartao-mastercard",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "cartao-credito",
       "opts": {
@@ -2109,7 +2132,7 @@
     },
     {
       "id": "generate-ie-sp",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "inscricao-estadual",
       "opts": {
@@ -2122,7 +2145,7 @@
     },
     {
       "id": "generate-titulo-sp",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "titulo-eleitor",
       "opts": {
@@ -2135,7 +2158,7 @@
     },
     {
       "id": "generate-pix",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "pix",
       "opts": {
@@ -2147,7 +2170,7 @@
     },
     {
       "id": "generate-nfe",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "nfe-chave",
       "opts": {
@@ -2159,7 +2182,7 @@
     },
     {
       "id": "generate-brcode",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "brcode",
       "opts": {
@@ -2171,7 +2194,7 @@
     },
     {
       "id": "generate-boleto",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "boleto",
       "opts": {
@@ -2183,7 +2206,7 @@
     },
     {
       "id": "generate-arrecadacao",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "boleto-arrecadacao",
       "opts": {
@@ -2195,7 +2218,7 @@
     },
     {
       "id": "generate-ie-rural",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "generate",
       "subject": "inscricao-estadual-produtor-rural",
       "opts": {
@@ -2207,7 +2230,7 @@
     },
     {
       "id": "crc16-referencia",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "crc16",
       "input": "123456789",
       "opts": {},
@@ -2217,7 +2240,7 @@
     },
     {
       "id": "brcode-build-estatico",
-      "category": "plataforma",
+      "category": "platform",
       "kind": "brcode-build",
       "opts": {
         "pixKey": "pix@bcb.gov.br",

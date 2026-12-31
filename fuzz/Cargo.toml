@@ -24,6 +24,36 @@ test = false
 doc = false
 
 [[bin]]
+name = "cpf"
+path = "fuzz_targets/cpf.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cnpj"
+path = "fuzz_targets/cnpj.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "nfe"
+path = "fuzz_targets/nfe.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "pix"
+path = "fuzz_targets/pix.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "telefone"
+path = "fuzz_targets/telefone.rs"
+test = false
+doc = false
+
+[[bin]]
 name = "detect"
 path = "fuzz_targets/detect.rs"
 test = false

@@ -401,10 +401,10 @@ fn bateria_cobre_todas_as_categorias_com_paridade() {
     );
     assert!(failures.is_empty(), "falhas:\n{}", failures.join("\n"));
     let expected_categories: BTreeSet<&str> = [
-        "documentos",
-        "contato",
-        "fiscal-financeiro",
-        "plataforma",
+        "documents",
+        "contact",
+        "fiscal-financial",
+        "platform",
         "datasets",
     ]
     .into_iter()
