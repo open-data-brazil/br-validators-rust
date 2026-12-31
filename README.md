@@ -58,20 +58,22 @@ Ou baixe binários pré-compilados para Linux (`x86_64`, `aarch64`), macOS (`x86
 ### Validar e formatar
 
 ```rust
-use br_validators::{validate_cnpj, format_cnpj, validate_cpf};
+use br_validators::{format_cnpj, validate_cnpj, validate_cpf};
 
 // Suporta CNPJ numérico e alfanumérico (RFB IN 2.229/2024)
-let cnpj = validate_cnpj("12ABC34501DE35");
-if cnpj.is_ok() {
-    println!("CNPJ canônico: {}", cnpj.value);
+match validate_cnpj("12ABC34501DE35") {
+    Ok(cnpj) => println!("CNPJ canônico: {}", cnpj.value),
+    Err(error) => eprintln!("CNPJ inválido ({}): {}", error.code, error.message),
 }
 
-let formatado = format_cnpj("12ABC34501DE35");
-assert_eq!(formatado.formatted, Some("12.ABC.345/01DE-35".to_string()));
+// format_cnpj devolve Result<String, ValidationError> com o valor mascarado
+assert_eq!(
+    format_cnpj("12ABC34501DE35").unwrap(),
+    "12.ABC.345/01DE-35"
+);
 
-// Nunca entra em pânico — retorne Result ou inspecione o objeto de validação
-let cpf = validate_cpf("12345678909");
-assert!(cpf.is_ok());
+// Nunca entra em pânico — retorne Result ou inspecione o resultado
+assert!(validate_cpf("12345678909").is_ok());
 ```
 
 ### Features e zero dependências
@@ -99,31 +101,20 @@ Tabela completa de tamanhos por feature: [data/bundle-sizes/feature-sizes.md](da
 ### Padrão para handlers web (Axum / Actix)
 
 ```rust
-use axum::{extract::Json, http::StatusCode, response::IntoResponse};
 use br_validators::validate_cpf;
-use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize)]
-pub struct CadastroPayload {
-    pub cpf: String,
+/// Extrai o CPF canônico ou devolve a mensagem de erro para o handler HTTP.
+pub fn parse_cpf_field(raw: &str) -> Result<String, String> {
+    validate_cpf(raw)
+        .map(|cpf| cpf.value.as_ref().to_owned())
+        .map_err(|error| error.message.to_string())
 }
 
-#[derive(Serialize)]
-pub struct RespostaErro {
-    pub erro: String,
-}
-
-pub async fn cadastrar(Json(payload): Json<CadastroPayload>) -> Result<impl IntoResponse, (StatusCode, Json<RespostaErro>)> {
-    let cpf = validate_cpf(&payload.cpf);
-    if !cpf.is_ok() {
-        return Err((
-            StatusCode::BAD_REQUEST,
-            Json(RespostaErro { erro: cpf.error.unwrap_or_else(|| "CPF inválido".into()) }),
-        ));
-    }
-    Ok(StatusCode::CREATED)
-}
+assert_eq!(parse_cpf_field("123.456.789-09").unwrap(), "12345678909");
+assert!(parse_cpf_field("123.456.789-00").is_err());
 ```
+
+Em Axum ou Actix, use `match parse_cpf_field(&payload.cpf)` e converta `Err(mensagem)` em `400 Bad Request`.
 
 ### CI e scripts de shell com a CLI
 
@@ -152,12 +143,12 @@ br-validators ptax lookup USD --verbose
 | Placa veicular (Mercosul + padrão cinza) | `br_validators::validate_placa` | `br-validators placa …` | [`/placa`](https://open-data-brazil.github.io/br-validators/placa) |
 | PIS / PASEP / NIS | `br_validators::validate_pis_pasep` | `br-validators pis-pasep …` | [`/pis`](https://open-data-brazil.github.io/br-validators/pis) |
 | Chave PIX | `br_validators::validate_pix_key` | `br-validators pix …` | [`/pix`](https://open-data-brazil.github.io/br-validators/pix) |
-| BR Code (QR Code PIX) | `br_validators::validate_br_code` | `br-validators brcode …` | [`/brcode`](https://open-data-brazil.github.io/br-validators/brcode) |
+| BR Code (QR Code PIX) | `br_validators::validate_brcode` | `br-validators brcode …` | [`/brcode`](https://open-data-brazil.github.io/br-validators/brcode) |
 | Boleto cobrança (bancário) | `br_validators::validate_boleto` | `br-validators boleto …` | [`/boleto`](https://open-data-brazil.github.io/br-validators/boleto) |
 | Boleto arrecadação (concessionárias) | `br_validators::validate_boleto` | `br-validators boleto …` | [`/boleto`](https://open-data-brazil.github.io/br-validators/boleto) |
 | Cartão de crédito (Luhn / ISO 7812) | `br_validators::validate_cartao_credito` | `br-validators cartao …` | [`/cartao-credito`](https://open-data-brazil.github.io/br-validators/cartao-credito) |
 | Inscrição Estadual (todas as 27 UFs) | `br_validators::validate_inscricao_estadual` | `br-validators ie … --uf SP` | [`/ie`](https://open-data-brazil.github.io/br-validators/ie) |
-| Inscrição Estadual SP produtor rural | `br_validators::validate_ie_sp_produtor_rural` | `br-validators ie …` (automático com `P`) | [`/ie`](https://open-data-brazil.github.io/br-validators/ie) |
+| Inscrição Estadual SP produtor rural | `br_validators::validate_ie_sp_rural` | `br-validators ie …` (automático com `P`) | [`/ie`](https://open-data-brazil.github.io/br-validators/ie) |
 
 ---
 
@@ -174,13 +165,13 @@ br-validators ptax lookup USD --verbose
 | `generate()` | `br_validators::generate` | `br-validators generate …` | [`/generate`](https://open-data-brazil.github.io/br-validators/generate) | Geração de fixtures válidas para testes sintéticos |
 
 ```rust
-use br_validators::{compare, diff, mask, DocumentType};
+use br_validators::{compare, mask, DocumentType, PlatformOptions};
 
 let eq = compare("123.456.789-09", "12345678909", DocumentType::Cpf);
 assert!(eq.equal);
 
-let m = mask("12345678909", DocumentType::Cpf);
-assert_eq!(m.formatted.as_deref(), Some("123.456.789-09"));
+let m = mask("12345678909", DocumentType::Cpf, &PlatformOptions::default());
+assert_eq!(m.unwrap(), "123.456.789-09");
 ```
 
 ---
@@ -188,21 +179,22 @@ assert_eq!(m.formatted.as_deref(), Some("123.456.789-09"));
 ## PIX e BR Code estático
 
 ```rust
-use br_validators::{build_static_pix_brcode, parse_br_code, validate_br_code, BuildStaticPixOptions};
+use br_validators::{build_static_pix_brcode, parse_brcode, validate_brcode, BuildStaticPix};
 
-let options = BuildStaticPixOptions {
-    key: "pix@bcb.gov.br".to_string(),
-    merchant_name: "Empresa Exemplo".to_string(),
-    merchant_city: "Brasilia".to_string(),
-    amount: Some(150.50),
-    txid: Some("FATURA123".to_string()),
-};
+let payload = build_static_pix_brcode(BuildStaticPix {
+    chave: "pix@bcb.gov.br",
+    nome: "Empresa Exemplo",
+    cidade: "Brasilia",
+    valor: Some("150.50"),
+    txid: Some("FATURA123"),
+});
 
-let payload = build_static_pix_brcode(&options).expect("BR Code estático válido");
-assert!(validate_br_code(&payload).is_ok());
+let valid = validate_brcode(&payload).expect("BR Code estático válido");
+assert_eq!(valid.merchant_city, "BRASILIA");
 
-let parsed = parse_br_code(&payload).expect("Parse EMV TLV");
-assert_eq!(parsed.merchant_city, Some("Brasilia".to_string()));
+let parsed = parse_brcode(&payload).expect("Parse EMV TLV");
+assert_eq!(parsed.merchant_name, "Empresa Exemplo");
+assert_eq!(parsed.amount.as_deref(), Some("150.50"));
 ```
 
 ---
@@ -287,11 +279,22 @@ Todos os datasets públicos consolidados e auditados podem ser consumidos direta
    #[cfg(feature = "remote")]
    fn fetch_bancos() -> Result<(), Box<dyn std::error::Error>> {
        let client = RemoteClient::latest();
-       let bancos: Vec<br_validators::schema::bancos::Banco> = client.fetch("bancos", "bancos.json")?;
+       let bancos: Vec<br_validators::schema::Banco> = client.fetch("bancos", "bancos.json")?;
        println!("Total de bancos baixados: {}", bancos.len());
        Ok(())
    }
    ```
+
+---
+
+## Lacunas conhecidas de dados
+
+- **ISS municipal**: 5.071 municípios ainda sem alíquota embutida e 50 linhas apenas com estimativa pela LC 116.
+- **RG**: 24 UFs validam somente o formato (sem dígito verificador oficial publicado).
+- **CPF alfanumérico**: bloqueado até a RFB publicar a especificação.
+- **Consulta online de CEP**: planejada como adapter HTTP, fora do pacote offline.
+
+Regras e detalhes em [docs/COVERAGE-GAPS.md](docs/COVERAGE-GAPS.md).
 
 ---
 
@@ -309,6 +312,9 @@ Seguimos [SemVer](https://semver.org/):
 Contribuições são bem-vindas! Consulte os guias:
 - [CONTRIBUTING.md](docs/CONTRIBUTING.md) — fluxo de trabalho, padrões de código e vetores de teste.
 - [docs/OFFICIAL-SOURCES.md](docs/OFFICIAL-SOURCES.md) — lista de fontes oficiais obrigatórias.
+- [docs/ERROR-CODES.md](docs/ERROR-CODES.md) — catálogo estável de códigos de erro compartilhado com o TypeScript.
+- [docs/COVERAGE-GAPS.md](docs/COVERAGE-GAPS.md) — lacunas de dados que exigem fonte oficial.
+- [tools/battery/README.md](tools/battery/README.md) — bateria compartilhada de 253 casos executável nos dois projetos.
 - [docs/DATA-SOURCE-MAINTENANCE.md](docs/DATA-SOURCE-MAINTENANCE.md) — manutenção de fontes e recuperação de falhas.
 - [SECURITY.md](docs/SECURITY.md) — política de divulgação responsável de vulnerabilidades.
 - [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md) — código de conduta da comunidade.
