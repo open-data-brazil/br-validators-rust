@@ -292,7 +292,15 @@ fn falha_de_rede_e_timeout_sao_retentaveis_e_mapeados() {
             .with_retries(0, Duration::ZERO)
             .with_timeout(Duration::from_millis(500));
     let error = client.lookup("01001000").unwrap_err();
-    assert_eq!(error.code, CepOnlineErrorCode::NetworkError);
+    // Windows may report a refused loopback connection as a timeout.
+    assert!(
+        matches!(
+            error.code,
+            CepOnlineErrorCode::NetworkError | CepOnlineErrorCode::Timeout
+        ),
+        "código inesperado: {:?}",
+        error.code
+    );
 
     let slow = TestServer::start(vec![Reply {
         status: 200,
