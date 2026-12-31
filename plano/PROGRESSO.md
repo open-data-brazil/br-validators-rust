@@ -2481,3 +2481,11 @@ Testing search_cnaes ... Success
 - Fuzzing ampliado para CPF, CNPJ, NF-e, PIX e telefone (10 alvos no total).
 - CI com cobertura mínima de 85% (`cargo-llvm-cov`), `cargo-semver-checks` em PR e etapa explícita da bateria.
 - Release com SBOM SPDX e atestação de proveniência (`actions/attest-build-provenance`).
+
+## Rodada de fechamento (2026-12-31)
+
+- ISS municipal: relatório de lacunas agora reflete a cascata completa (5.571/5.571 municípios cobertos; 500 no recorte principal, 5.071 no fallback MUNIC/IBGE, 450 alíquotas oficiais e 5.121 pendentes de legislação) com testes de cobertura total em Rust e TypeScript; RG segue sem DV oficial nas 24 UFs por ausência de fonte publicada.
+- Dados embutidos compactados pelo `br-data-bot compact` (JSON sem indentação): ~2,19 MB de redução nos arquivos de `crates/br-validators/data` com metadados/hashes atualizados.
+- Adapter online de CEP (`cep_online`, feature `cep-online`) com timeout, retentativas, cache TTL e contrato compartilhado (`docs/ONLINE-LOOKUP-CONTRACT.md` + `docs/JSON-CONTRACT.md`).
+- CLI Rust ganhou o comando `help`; descrições da CLI TypeScript e do playground atualizadas para 27 UFs.
+- `tests/serde_contract.rs` cobre round-trip `serde` e chaves JSON de códigos, formatos, resultados e registros de dados.
