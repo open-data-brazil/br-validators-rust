@@ -19,6 +19,8 @@ do projeto TypeScript (`docs/COVERAGE-GAPS.md`).
 2. Adicione vetores dourados e rode `cargo test --workspace --all-features`.
 3. Não altere `crates/br-validators/data/**` manualmente: use o `br-data-bot`
    ou o fluxo de seed documentado em `docs/DATA-SOURCE-MAINTENANCE.md`.
+Decisões explícitas para manter linhas como `estimativa: true` (Olímpia/SP, Quissamã/RJ, Jundiaí/SP, Guarulhos/SP) estão em `docs/ISS-MUNICIPAL-DECISIONS.md`.
+
 4. Use `get_iss_municipal_por_ibge` para o recorte oficial/estimativa e
    `lookup_iss_municipal_por_ibge` para a cascata completa; linhas sem lei
    municipal verificada mantêm `fonte: municip-ibge`/`estimativa` e o aviso.

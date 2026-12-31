@@ -23,7 +23,7 @@ embedded! {
 
 /// Aviso da referência para observações defasadas.
 pub const SELIC_STALE_WARNING: &str =
-    "Embedded data. For real-time use @br-validators/adapters-selic";
+    "Embedded data. For real-time use the Bacen SGS API (series 432).";
 
 static POR_DATA: LazyLock<HashMap<&'static str, &'static SelicMetaObservacao>> =
     LazyLock::new(|| index_by(&SELIC, |row| row.data.as_str()));

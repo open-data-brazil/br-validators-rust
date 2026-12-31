@@ -25,7 +25,7 @@ embedded! {
 
 /// Aviso da referência para uma cotação embutida defasada.
 pub const PTAX_STALE_WARNING: &str =
-    "Embedded data. For real-time use @br-validators/adapters-ptax";
+    "Embedded data. For real-time use the Bacen PTAX API (Olinda).";
 
 static POR_MOEDA: LazyLock<HashMap<&'static str, Vec<&'static PtaxCotacao>>> =
     LazyLock::new(|| {

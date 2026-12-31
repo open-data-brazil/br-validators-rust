@@ -40,6 +40,6 @@
     "freshReferenceDate": "2026-10-23",
     "staleReferenceDate": "2026-06-23",
     "capturadoEm": "2026-10-26",
-    "staleWarning": "Embedded data. For real-time use @br-validators/adapters-ptax"
+    "staleWarning": "Embedded data. For real-time use the Bacen PTAX API (Olinda)."
   }
 }

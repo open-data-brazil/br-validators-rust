@@ -33,7 +33,7 @@
     "freshReferenceDate": "2026-10-26",
     "staleReferenceDate": "2026-07-29",
     "capturadoEm": "2026-10-26",
-    "staleWarning": "Embedded data. For real-time use @br-validators/adapters-selic"
+    "staleWarning": "Embedded data. For real-time use the Bacen SGS API (series 432)."
   },
   "negative": {
     "unknownDate": "1999-01-01",
