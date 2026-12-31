@@ -51,7 +51,7 @@ pub(crate) fn write_encoded(path: &Path, bytes: &[u8]) -> Result<bool> {
 }
 
 pub fn canonical_json<T: Serialize + ?Sized>(value: &T) -> serde_json::Result<Vec<u8>> {
-    let mut bytes = serde_json::to_vec_pretty(value)?;
+    let mut bytes = serde_json::to_vec(value)?;
     bytes.push(b'\n');
     Ok(bytes)
 }
@@ -90,7 +90,7 @@ mod tests {
     fn json_canonico_e_repetivel() -> Result<()> {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("dados.json");
-        let expected = b"[\n  \"a\",\n  \"b\"\n]\n";
+        let expected = b"[\"a\",\"b\"]\n";
         let first = write_dataset(&path, &["a", "b"])?;
         let modified = fs::metadata(&path)?.modified()?;
         assert!(first.changed);
@@ -98,7 +98,7 @@ mod tests {
         assert_eq!(first.arquivo.bytes, expected.len() as u64);
         assert_eq!(
             first.arquivo.sha256,
-            "ebe7cd0f0fd38b6e7ba1beb3871633bdfef385a5c5b0d888c7ca252f0ac4e4f4"
+            "eb394fd4559b1d9c383f4359667a508a615b82a74e1b160fce539f86ae0842e8"
         );
 
         let second = write_dataset(&path, &["a", "b"])?;
@@ -109,7 +109,7 @@ mod tests {
         let third = write_dataset(&path, &["c"])?;
         assert!(third.changed);
         assert_ne!(third.arquivo.sha256, first.arquivo.sha256);
-        assert_eq!(fs::read(&path)?, b"[\n  \"c\"\n]\n");
+        assert_eq!(fs::read(&path)?, b"[\"c\"]\n");
         assert_eq!(fs::read_dir(dir.path())?.count(), 1);
         Ok(())
     }

@@ -3,9 +3,9 @@
 mod import_seed;
 mod measure_features;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use anyhow::Result;
+use anyhow::{ensure, Result};
 use br_data_bot::{
     framework::{
         drift,
@@ -83,6 +83,100 @@ enum Command {
         #[arg(long, default_value = "data/bundle-sizes")]
         out: PathBuf,
     },
+    /// Reescreve os JSONs de dados em formato compacto e atualiza os metadados.
+    Compact,
+}
+
+fn minify_json_bytes(raw: &[u8]) -> Result<Vec<u8>> {
+    let mut out = Vec::with_capacity(raw.len());
+    let mut in_string = false;
+    let mut escaped = false;
+    for &byte in raw {
+        if in_string {
+            out.push(byte);
+            if escaped {
+                escaped = false;
+            } else if byte == b'\\' {
+                escaped = true;
+            } else if byte == b'"' {
+                in_string = false;
+            }
+        } else {
+            match byte {
+                b'"' => {
+                    in_string = true;
+                    out.push(byte);
+                }
+                b' ' | b'\n' | b'\r' | b'\t' => {}
+                _ => out.push(byte),
+            }
+        }
+    }
+    while out.last() == Some(&b'\n') {
+        out.pop();
+    }
+    out.push(b'\n');
+    let _: serde_json::Value = serde_json::from_slice(&out)?;
+    Ok(out)
+}
+
+fn compact_data(repo: &Path) -> Result<()> {
+    use br_data_bot::framework::json_writer::sha256;
+
+    let data_root = repo.join("crates/br-validators/data");
+    for entry in std::fs::read_dir(&data_root)? {
+        let dir = entry?.path();
+        let meta_path = dir.join("metadata.json");
+        if !dir.is_dir() || !meta_path.exists() {
+            continue;
+        }
+        let meta_raw = std::fs::read(&meta_path)?;
+        let meta_value: serde_json::Value = serde_json::from_slice(&meta_raw)?;
+        let mut meta_text = String::from_utf8(minify_json_bytes(&meta_raw)?)?;
+        if let Some(arquivos) = meta_value
+            .get("arquivos")
+            .and_then(serde_json::Value::as_array)
+        {
+            for arquivo in arquivos {
+                let Some(name) = arquivo
+                    .get("path")
+                    .and_then(serde_json::Value::as_str)
+                    .map(str::to_owned)
+                else {
+                    continue;
+                };
+                let path = dir.join(&name);
+                let raw = std::fs::read(&path)?;
+                let minified = minify_json_bytes(&raw)?;
+                let new_bytes = minified.len();
+                let new_sha = sha256(&minified);
+                let old_sha = arquivo
+                    .get("sha256")
+                    .and_then(serde_json::Value::as_str)
+                    .unwrap_or_default();
+                let old_bytes = arquivo
+                    .get("bytes")
+                    .and_then(serde_json::Value::as_u64)
+                    .unwrap_or_default();
+                let pattern = format!("\"sha256\":\"{old_sha}\",\"bytes\":{old_bytes}");
+                let replacement = format!("\"sha256\":\"{new_sha}\",\"bytes\":{new_bytes}");
+                ensure!(
+                    meta_text.contains(&pattern),
+                    "{}: padrão de metadados não encontrado para {name}",
+                    dir.display()
+                );
+                meta_text = meta_text.replacen(&pattern, &replacement, 1);
+                if raw != minified {
+                    std::fs::write(&path, &minified)?;
+                }
+            }
+        }
+        let meta_minified = minify_json_bytes(meta_text.as_bytes())?;
+        if meta_raw != meta_minified {
+            std::fs::write(&meta_path, &meta_minified)?;
+        }
+    }
+    Ok(())
 }
 
 fn main() -> Result<()> {
@@ -135,6 +229,7 @@ fn main() -> Result<()> {
         Command::Drift => println!("changed={}", drift::changed(&std::env::current_dir()?)?),
         Command::ImportSeed { from } => import_seed::run(&from)?,
         Command::MeasureFeatures { out } => measure_features::run(&std::env::current_dir()?, &out)?,
+        Command::Compact => compact_data(&std::env::current_dir()?)?,
         Command::Refresh {
             all: _,
             ids,
