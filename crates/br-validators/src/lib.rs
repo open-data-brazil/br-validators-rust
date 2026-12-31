@@ -10,6 +10,8 @@ pub mod boleto;
 pub mod brcode;
 pub mod cartao_credito;
 pub mod cep;
+#[cfg(feature = "cep-online")]
+pub mod cep_online;
 pub mod cnh;
 pub mod cnis;
 pub mod cnpj;

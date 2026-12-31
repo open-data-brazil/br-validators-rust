@@ -74,7 +74,8 @@ geo = ["ibge", "tse-municipios", "cep-faixas", "telefone-ddd", "feriados"]
 gov = ["pncp-reference", "transparencia-snapshots"]
 all-data = ["fiscal", "trade", "finance", "payroll", "logistics", "geo", "gov"]
 remote = ["dep:ureq", "dep:sha2", "dep:serde", "dep:serde_json", "schema"]
-full = ["all-data", "serde", "generate", "remote"]
+cep-online = ["dep:ureq", "dep:serde", "dep:serde_json"]
+full = ["all-data", "serde", "generate", "remote", "cep-online"]
 
 [dev-dependencies]
 sha2.workspace = true
