@@ -71,6 +71,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.88
       - uses: Swatinem/rust-cache@v2
       - run: cargo check -p br-validators --all-features
+      - run: cargo check -p br-validators --no-default-features --features cep-online
   deny:
     runs-on: ubuntu-latest
     steps:

@@ -102,3 +102,16 @@ Após a publicação anual da portaria federal de pontos facultativos pelo MGI:
 
 ### Tabelas de alíquotas manuais (CST, LC 116, Simples Nacional, IRPF, INSS)
 Esses datasets possuem periodicidade anual ou vinculada a alterações legislativas do Congresso / Receita Federal. As atualizações devem citar a lei ou instrução normativa correspondente no commit e no `metadata.json`.
+
+## Compactação dos JSONs embutidos
+
+O `br-data-bot` grava os arquivos de `crates/br-validators/data/**` em JSON compacto
+(uma linha, com newline final) preservando a ordem das chaves. O comando abaixo
+compacta arquivos existentes e atualiza `bytes`/`sha256` nos metadados:
+
+```bash
+cargo run -p br-data-bot -- compact
+```
+
+Use-o após importações/seeds antigos ou mudanças no formato de gravação; o teste
+`minifica_json_preservando_ordem_e_espacos_em_strings` cobre a minificação.
