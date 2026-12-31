@@ -6,6 +6,17 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ## [Unreleased]
 
+### Adicionado
+
+- Cliente online de CEP (`cep_online`, feature `cep-online`) com timeout, retentativas, cache TTL e contrato compartilhado (`docs/ONLINE-LOOKUP-CONTRACT.md`, `docs/JSON-CONTRACT.md`).
+- Comando `help` na CLI e testes de round-trip `serde` (`tests/serde_contract.rs`).
+- Documentação de lacunas (`docs/COVERAGE-GAPS.md`) e relatório de cobertura ISS pela cascata completa (5.571/5.571 municípios; teste dedicado).
+
+### Mudado
+
+- Dados JSON embutidos compactados pelo `br-data-bot compact` preservando ordem das chaves: 8,73 MB → 6,54 MB (−25%) com metadados/hashes atualizados.
+- Alvos de fuzz ampliados para CPF, CNPJ, NF-e, PIX e telefone (10 alvos).
+
 ## [0.1.53] - 2026-12-31
 
 ### Dados

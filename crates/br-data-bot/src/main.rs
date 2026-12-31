@@ -257,3 +257,23 @@ fn main() -> Result<()> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::minify_json_bytes;
+
+    #[test]
+    fn minifica_json_preservando_ordem_e_espacos_em_strings() {
+        let raw = b"{\n  \"b\": \"x y\",\n  \"a\": [1, 2]\n}\n";
+        assert_eq!(
+            minify_json_bytes(raw).expect("json válido"),
+            b"{\"b\":\"x y\",\"a\":[1,2]}\n"
+        );
+        let escaped = b"{\"texto\": \"a \\\" b \\\\ c\"}";
+        assert_eq!(
+            minify_json_bytes(escaped).expect("json válido"),
+            b"{\"texto\":\"a \\\" b \\\\ c\"}\n"
+        );
+        assert!(minify_json_bytes(b"{invalid}").is_err());
+    }
+}
