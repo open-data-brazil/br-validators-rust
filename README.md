@@ -254,6 +254,21 @@ if let Some(cotacao) = ptax {
 
 ---
 
+## Consulta online de CEP (feature `cep-online`)
+
+Adapter opcional ViaCEP com timeout, retentativas e cache em memória, seguindo o mesmo
+contrato do projeto TypeScript (`docs/ONLINE-LOOKUP-CONTRACT.md`):
+
+```rust
+#[cfg(feature = "cep-online")]
+use br_validators::cep_online::CepOnlineClient;
+
+let client = CepOnlineClient::new();
+if let Ok(record) = client.lookup("01001-000") {
+    println!("{} — {} ({})", record.cep, record.city, record.state);
+}
+```
+
 ## Dados direto do GitHub
 
 Todos os datasets públicos consolidados e auditados podem ser consumidos diretamente via HTTP sem dependência de crates:
@@ -289,10 +304,10 @@ Todos os datasets públicos consolidados e auditados podem ser consumidos direta
 
 ## Lacunas conhecidas de dados
 
-- **ISS municipal**: 5.071 municípios ainda sem alíquota embutida e 50 linhas apenas com estimativa pela LC 116.
+- **ISS municipal**: a cascata `lookup_iss_municipal_por_ibge` cobre **5.571/5.571** municípios do IBGE (500 no recorte principal, 5.071 no fallback MUNIC/IBGE e faixa LC 116); 450 têm alíquota oficial verificada e **5.121** ainda dependem de fallback/estimativa até citar a legislação municipal.
 - **RG**: 24 UFs validam somente o formato (sem dígito verificador oficial publicado).
 - **CPF alfanumérico**: bloqueado até a RFB publicar a especificação.
-- **Consulta online de CEP**: planejada como adapter HTTP, fora do pacote offline.
+- **Consulta online de CEP**: adapter ViaCEP opcional (`cep-online`, contrato em `docs/ONLINE-LOOKUP-CONTRACT.md`), fora do pacote offline.
 
 Regras e detalhes em [docs/COVERAGE-GAPS.md](docs/COVERAGE-GAPS.md).
 
@@ -313,6 +328,8 @@ Contribuições são bem-vindas! Consulte os guias:
 - [CONTRIBUTING.md](docs/CONTRIBUTING.md) — fluxo de trabalho, padrões de código e vetores de teste.
 - [docs/OFFICIAL-SOURCES.md](docs/OFFICIAL-SOURCES.md) — lista de fontes oficiais obrigatórias.
 - [docs/ERROR-CODES.md](docs/ERROR-CODES.md) — catálogo estável de códigos de erro compartilhado com o TypeScript.
+- [docs/JSON-CONTRACT.md](docs/JSON-CONTRACT.md) — contrato JSON compartilhado e verificações de compatibilidade.
+- [docs/ONLINE-LOOKUP-CONTRACT.md](docs/ONLINE-LOOKUP-CONTRACT.md) — contrato do adapter online de CEP (Rust + TypeScript).
 - [docs/COVERAGE-GAPS.md](docs/COVERAGE-GAPS.md) — lacunas de dados que exigem fonte oficial.
 - [tools/battery/README.md](tools/battery/README.md) — bateria compartilhada de 253 casos executável nos dois projetos.
 - [docs/DATA-SOURCE-MAINTENANCE.md](docs/DATA-SOURCE-MAINTENANCE.md) — manutenção de fontes e recuperação de falhas.

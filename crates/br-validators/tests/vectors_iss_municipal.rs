@@ -49,3 +49,22 @@ fn cascata_prefere_o_recorte_e_depois_munic() {
     assert_eq!(fallback.fonte, IssMunicipalFonte::Estimativa);
     assert_eq!(get_iss_munic_ibge_count(), get_all_iss_munic_ibge().len());
 }
+
+#[cfg(feature = "ibge")]
+#[test]
+fn cascata_cobre_todos_os_municipios_do_ibge() {
+    let municipios = br_validators::ibge::get_all_municipios();
+    let primarios = get_all_iss_municipal();
+    let complemento = get_all_iss_munic_ibge();
+    assert_eq!(municipios.len(), 5_571);
+    assert_eq!(primarios.len(), 500);
+    assert_eq!(complemento.len(), 5_071);
+    assert!(primarios.iter().all(|row| complemento
+        .iter()
+        .all(|other| other.codigo_ibge != row.codigo_ibge)));
+    for municipio in municipios {
+        let resultado = lookup_iss_municipal_por_ibge(municipio.codigo)
+            .unwrap_or_else(|| panic!("município sem cobertura: {}", municipio.codigo));
+        assert_eq!(resultado.codigo_ibge, municipio.codigo);
+    }
+}
