@@ -48,3 +48,15 @@ fn plataforma_preserva_contratos_e_codigos() {
         2
     );
 }
+
+#[test]
+fn ajuda_e_versao_sao_comandos_validos() {
+    for args in [vec![], vec!["help"], vec!["help", "cpf"]] {
+        let output = execute(&args);
+        assert_eq!(output.exit_code, 0, "{args:?}");
+        assert!(output.stdout.join("\n").contains("Usage: br-validators"));
+    }
+    let version = execute(&["version"]);
+    assert_eq!(version.exit_code, 0);
+    assert_eq!(version.stdout.join(""), br_validators::VERSION);
+}

@@ -12,7 +12,7 @@ use output::Output;
 /// Distribui os argumentos interpretados.
 pub fn run(args: &Args) -> Output {
     match args.command.as_deref() {
-        None => Output::text(Args::command().render_long_help().to_string()),
+        None | Some("help") => Output::text(Args::command().render_long_help().to_string()),
         Some("version") => Output::text(br_validators::VERSION),
         Some(command) if commands::platform::recognizes(command) => {
             commands::platform::run(command, args)
