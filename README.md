@@ -333,6 +333,7 @@ Contribuições são bem-vindas! Consulte os guias:
 - [docs/COVERAGE-GAPS.md](docs/COVERAGE-GAPS.md) — lacunas de dados que exigem fonte oficial.
 - [docs/ISS-MUNICIPAL-DECISIONS.md](docs/ISS-MUNICIPAL-DECISIONS.md) — decisões documentadas para linhas ISS mantidas como estimativa.
 - [tools/battery/README.md](tools/battery/README.md) — bateria compartilhada de 253 casos executável nos dois projetos.
+- [docs/CI-CONTRACT.md](docs/CI-CONTRACT.md) — checks obrigatórios e gate local antes de enviar para `main`.
 - [docs/DATA-SOURCE-MAINTENANCE.md](docs/DATA-SOURCE-MAINTENANCE.md) — manutenção de fontes e recuperação de falhas.
 - [SECURITY.md](docs/SECURITY.md) — política de divulgação responsável de vulnerabilidades.
 - [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md) — código de conduta da comunidade.
