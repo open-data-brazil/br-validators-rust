@@ -60,7 +60,7 @@ class CiContractTest(unittest.TestCase):
             self.assertIn(f"`{field}`", errors)
 
     def test_hash_do_catalogo_da_bateria(self):
-        raw = (ROOT / "tools/battery/cases.json").read_bytes()
+        raw = (ROOT / "tools/battery/cases.json").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(
             hashlib.sha256(raw).hexdigest(),
             "038f3e8f91a0474ff144cc399c0389dbb72084cbd16acd6775ca9ad8054bfbf6",

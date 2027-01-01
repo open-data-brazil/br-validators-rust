@@ -1,3 +1,5 @@
 /crates/br-validators/data/**/*.json text eol=lf
 
 /crates/br-data-bot/tests/snapshots/*.md text eol=lf
+
+/tools/battery/cases.json text eol=lf
