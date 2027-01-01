@@ -60,3 +60,22 @@ fn ajuda_e_versao_sao_comandos_validos() {
     assert_eq!(version.exit_code, 0);
     assert_eq!(version.stdout.join(""), br_validators::VERSION);
 }
+
+#[test]
+fn ajuda_por_comando_lista_acoes() {
+    for (command, expected) in [
+        ("cpf", "validate | format | strip"),
+        ("cep", "faixa | online"),
+        ("ibge", "lookup | list"),
+        ("compare", "compare <type>"),
+        ("generate", "generate <type>"),
+    ] {
+        let output = execute(&["help", command]);
+        assert_eq!(output.exit_code, 0, "{command}: {output:?}");
+        let text = output.stdout.join("\n");
+        assert!(text.contains(command), "{command}: {text}");
+        assert!(text.contains(expected), "{command}: {text}");
+    }
+    let unknown = execute(&["help", "does-not-exist"]);
+    assert_eq!(unknown.exit_code, 2);
+}

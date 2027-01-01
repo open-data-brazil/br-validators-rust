@@ -22,6 +22,27 @@ const REFERENCES: &[&str] = &[
     "portos",
     "aeroportos",
 ];
+
+/// Lista ações de ajuda para comandos de dados/consultas.
+pub fn help_actions(command: &str) -> Option<&'static str> {
+    match command {
+        "ibge" | "bancos" => Some("lookup | list"),
+        "feriados" => Some("list"),
+        "inss" | "irpf" => Some("tabela | calc"),
+        "selic" => Some("lookup"),
+        "iss-municipal" => Some("lookup | list | resolve | search"),
+        "ptax" => Some("lookup | historico"),
+        "cst" | "csosn" | "cfop" | "ncm" => Some("lookup | search | validate"),
+        "cnae" | "cbo" => Some("lookup | search"),
+        "ddd" | "nfe-cuf" | "tse-municipios" => Some("lookup"),
+        "cep" => Some("faixa | online"),
+        "data" => Some("catalog"),
+        "natureza-juridica" | "nbs" | "cest" | "moedas" | "paises-bacen" | "incoterms"
+        | "portos" | "aeroportos" => Some("lookup | list"),
+        _ => None,
+    }
+}
+
 pub fn recognizes(command: &str, args: &Args) -> bool {
     REFERENCES.contains(&command)
         || matches!(
@@ -40,7 +61,11 @@ pub fn recognizes(command: &str, args: &Args) -> bool {
                 | "cst"
                 | "iss-municipal"
         )
-        || command == "cep" && args.args.first().is_some_and(|action| action == "faixa")
+        || command == "cep"
+            && args
+                .args
+                .first()
+                .is_some_and(|action| matches!(action.as_str(), "faixa" | "online"))
 }
 pub fn run(command: &str, args: &Args) -> Output {
     let action = args.args.first().map(String::as_str).unwrap_or_default();

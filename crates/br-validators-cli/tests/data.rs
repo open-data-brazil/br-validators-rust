@@ -101,3 +101,49 @@ fn calendario_fiscal_e_catalogo() {
     assert_eq!(execute(&["selic", "--date", date, "--json"]).exit_code, 0);
     assert_eq!(execute(&["selic", "--date", "1900-01-01"]).exit_code, 1);
 }
+
+#[test]
+fn cep_online_consulta_endpoint_local_e_valida_entrada() {
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::thread;
+    let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
+    let addr = listener.local_addr().expect("addr");
+    let server = thread::spawn(move || {
+        let (mut stream, _) = listener.accept().expect("accept");
+        let mut buf = [0_u8; 1024];
+        let _ = stream.read(&mut buf);
+        let body = r#"{"cep":"01001-000","logradouro":"Praça da Sé","complemento":"lado ímpar","bairro":"Sé","localidade":"São Paulo","uf":"sp","ibge":"3550308","ddd":"11"}"#;
+        let response = format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+            body.len(),
+            body
+        );
+        let _ = stream.write_all(response.as_bytes());
+        let _ = stream.flush();
+    });
+    let endpoint = format!("http://{addr}/ws/{{cep}}/json/");
+    let output = execute(&[
+        "cep",
+        "online",
+        "01001-000",
+        "--endpoint",
+        &endpoint,
+        "--json",
+    ]);
+    let _ = server.join();
+    assert_eq!(output.exit_code, 0, "{output:?}");
+    let value: Value = serde_json::from_str(&output.stdout.join("\n")).unwrap();
+    assert_eq!(value["ok"], true);
+    assert_eq!(value["value"]["cep"], "01001000");
+    assert_eq!(value["value"]["city"], "São Paulo");
+    assert_eq!(value["value"]["state"], "SP");
+    assert_eq!(value["value"]["source"], "custom");
+
+    let invalid = execute(&["cep", "online", "123", "--json"]);
+    assert_eq!(invalid.exit_code, 1);
+    let value: Value = serde_json::from_str(&invalid.stdout.join("\n")).unwrap();
+    assert_eq!(value["ok"], false);
+    assert_eq!(value["code"], "INVALID_CEP");
+    assert_eq!(execute(&["cep", "online"]).exit_code, 2);
+}

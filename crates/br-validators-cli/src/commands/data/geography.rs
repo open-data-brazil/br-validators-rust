@@ -49,6 +49,40 @@ pub(super) fn run(command: &str, action: &str, value: &str, args: &Args) -> Outp
         filter_limit(&mut rows, args);
         return rows_output(command, "bancos", rows, None, args);
     }
+    if command == "cep" && action == "online" {
+        if value.is_empty() {
+            return Output::usage("Missing CEP. Pass 8 digits (e.g. 01310100).");
+        }
+        let client = match args.endpoint.as_deref() {
+            Some(endpoint) => br::cep_online::CepOnlineClient::with_endpoint(endpoint),
+            None => br::cep_online::CepOnlineClient::new(),
+        };
+        return match client.lookup(value) {
+            Ok(record) => {
+                let line = format!(
+                    "{} — {} / {} ({})",
+                    record.cep, record.city, record.state, record.street
+                );
+                if args.json {
+                    Output::json(&json!({"ok": true, "value": record}), 0)
+                } else if args.quiet {
+                    Output::default()
+                } else {
+                    Output::text(line)
+                }
+            }
+            Err(error) => {
+                if args.json {
+                    Output::json(
+                        &json!({"ok": false, "code": error.code.as_str(), "message": error.message}),
+                        1,
+                    )
+                } else {
+                    failure(format!("{}: {}", error.code, error.message), 1)
+                }
+            }
+        };
+    }
     if action != "lookup" && !(command == "cep" && action == "faixa") {
         return Output::usage(format!("Unknown command: {command} {action}"));
     }

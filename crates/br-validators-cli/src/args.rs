@@ -112,4 +112,7 @@ pub struct Args {
     /// Tributo da tabela CST.
     #[arg(long, help = "Tax table: icms | ipi | pis | cofins")]
     pub tax: Option<String>,
+    /// Template de endpoint para `cep online`; use `{cep}` como marcador.
+    #[arg(long, help = "Endpoint template for online CEP ({cep})")]
+    pub endpoint: Option<String>,
 }

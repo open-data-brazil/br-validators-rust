@@ -10,7 +10,7 @@ use crate::{
 use br_validators::{self as br, platform::DocumentType, types::Uf};
 use serde_json::{json, Value};
 
-fn canonical(command: &str) -> &str {
+pub fn canonical(command: &str) -> &str {
     match command {
         "titulo" => "titulo-eleitor",
         "nfe" => "nfe-chave",
@@ -56,7 +56,7 @@ fn document_type(command: &str, rural: bool) -> Result<DocumentType, String> {
             .map_err(|e: br::platform::ParseDocumentTypeError| e.to_string()),
     }
 }
-fn actions(command: &str) -> &'static [&'static str] {
+pub fn actions(command: &str) -> &'static [&'static str] {
     match command {
         "brcode" => &["parse", "validate"],
         "pix" => &["detect", "validate", "format"],
