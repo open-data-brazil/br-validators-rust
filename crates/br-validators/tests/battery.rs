@@ -418,3 +418,14 @@ fn bateria_cobre_todas_as_categorias_com_paridade() {
     );
     assert!(cases.len() >= 200);
 }
+
+#[test]
+fn catalogo_compartilhado_tem_hash_esperado() {
+    use sha2::{Digest, Sha256};
+    let raw = include_bytes!("../../../tools/battery/cases.json");
+    let digest = format!("{:x}", Sha256::digest(raw));
+    assert_eq!(
+        digest,
+        "038f3e8f91a0474ff144cc399c0389dbb72084cbd16acd6775ca9ad8054bfbf6"
+    );
+}

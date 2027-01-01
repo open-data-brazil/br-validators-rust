@@ -93,7 +93,8 @@ logistics = ["aeroportos", "portos", "anp-combustiveis"]
 geo       = ["ibge", "tse-municipios", "cep-faixas", "telefone-ddd", "feriados"]
 gov       = ["pncp-reference", "transparencia-snapshots"]
 all-data  = ["fiscal", "trade", "finance", "payroll", "logistics", "geo", "gov"]
-full      = ["all-data", "serde", "generate", "remote"]
+cep-online = ["ureq", "serde", "serde_json"]
+full      = ["all-data", "serde", "generate", "remote", "cep-online"]
 ```
 
 Tabela completa de tamanhos por feature: [data/bundle-sizes/feature-sizes.md](data/bundle-sizes/feature-sizes.md).
@@ -268,6 +269,9 @@ if let Ok(record) = client.lookup("01001-000") {
     println!("{} — {} ({})", record.cep, record.city, record.state);
 }
 ```
+
+Pela CLI: `br-validators cep online 01001-000 --json` (aceita `--endpoint` com `{cep}` para
+provedor compatível) e `br-validators cep faixa 01310` para o lookup offline de prefixo.
 
 ## Dados direto do GitHub
 

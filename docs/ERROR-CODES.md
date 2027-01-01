@@ -24,6 +24,14 @@ fazem parte do contrato; compare sempre por `code`.
 | `INVALID_FORMAT` | Chave de consulta com formato inválido |
 | `INVALID_INPUT` | Chave de consulta vazia ou inválida |
 
+
+## Campos de metadados de erro
+
+Campos opcionais podem acompanhar `code`/`message` conforme o validador:
+`uf` (validadores por UF), `issuer` e `tipo` (NIS/NIT/PIS), `keyType` (PIX),
+`inputKind` (boleto), `brand` (cartão de crédito). `message` é texto em inglês para
+humanos e nunca faz parte do contrato programático.
+
 ## Regras
 
 - Novos códigos devem ser adicionados em Rust (`types/validation.rs` e

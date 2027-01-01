@@ -8,6 +8,9 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ### Adicionado
 
+- CLI: comando `cep online <cep>` com `--endpoint` customizável e saída JSON de contrato, além de `help <comando>` com ações por tipo (`cpf`, `cep`, `ibge`, `compare`, etc.).
+- Artefatos JSON Schema (`docs/schema/*.schema.json`), campos opcionais de erro documentados em `docs/ERROR-CODES.md`, teste de hash do catálogo compartilhado da bateria e teste de compactação de todos os JSONs embutidos.
+- Teste Python de deriva do contrato de CI (`scripts/tests/test_ci_contract.py`) cobrindo `docs/CI-CONTRACT.md`, hook e workflows.
 - Cliente online de CEP (`cep_online`, feature `cep-online`) com timeout, retentativas, cache TTL e contrato compartilhado (`docs/ONLINE-LOOKUP-CONTRACT.md`, `docs/JSON-CONTRACT.md`).
 - Comando `help` na CLI e testes de round-trip `serde` (`tests/serde_contract.rs`).
 - Documentação de lacunas (`docs/COVERAGE-GAPS.md`) e relatório de cobertura ISS pela cascata completa (5.571/5.571 municípios; teste dedicado).
