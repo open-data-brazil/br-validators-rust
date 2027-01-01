@@ -39,6 +39,12 @@ pub fn run(repo_root: &Path, out_dir: &Path) -> Result<()> {
             "let _ = br_validators::remote::RemoteClient::latest();",
         ),
         (
+            "cep-online",
+            Some("cep-online"),
+            "online CEP lookup client",
+            "let _ = br_validators::cep_online::CepOnlineClient::new();",
+        ),
+        (
             "fiscal",
             Some("fiscal"),
             "fiscal domain group",

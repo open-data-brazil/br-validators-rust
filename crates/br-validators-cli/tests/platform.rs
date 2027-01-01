@@ -79,3 +79,17 @@ fn ajuda_por_comando_lista_acoes() {
     let unknown = execute(&["help", "does-not-exist"]);
     assert_eq!(unknown.exit_code, 2);
 }
+
+#[test]
+fn ajuda_cobre_aliases_e_endpoint_online() {
+    for (command, expected) in [
+        ("cartao-credito", "detect | validate | format | strip"),
+        ("titulo", "validate | format | strip"),
+        ("nfe", "validate | parse | format | strip"),
+        ("cep", "--endpoint"),
+    ] {
+        let output = execute(&["help", command]);
+        assert_eq!(output.exit_code, 0, "{command}: {output:?}");
+        assert!(output.stdout.join("\n").contains(expected), "{command}");
+    }
+}

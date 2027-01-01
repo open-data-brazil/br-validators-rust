@@ -17,6 +17,7 @@ class CiContractTest(unittest.TestCase):
         self.assertTrue(hook.is_file())
         self.assertTrue(os.access(hook, os.X_OK), "hook precisa ser executável")
         content = hook.read_text(encoding="utf-8")
+        self.assertIn("SKIP_CI_CONTRACT", content)
         for command in [
             "cargo fmt --all --check",
             "cargo clippy --workspace --all-targets --all-features -- -D warnings",
@@ -58,6 +59,19 @@ class CiContractTest(unittest.TestCase):
         errors = (ROOT / "docs/ERROR-CODES.md").read_text(encoding="utf-8")
         for field in ["uf", "issuer", "tipo", "keyType", "inputKind", "brand"]:
             self.assertIn(f"`{field}`", errors)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for link in [
+            "docs/CI-CONTRACT.md",
+            "docs/JSON-CONTRACT.md",
+            "docs/ONLINE-LOOKUP-CONTRACT.md",
+            "docs/ERROR-CODES.md",
+            "docs/COVERAGE-GAPS.md",
+            "docs/ISS-MUNICIPAL-DECISIONS.md",
+        ]:
+            self.assertIn(link, readme)
+        online = (ROOT / "docs/ONLINE-LOOKUP-CONTRACT.md").read_text(encoding="utf-8")
+        self.assertIn("br-validators cep online", online)
+        self.assertIn("playground", online.lower())
 
     def test_hash_do_catalogo_da_bateria(self):
         raw = (ROOT / "tools/battery/cases.json").read_bytes().replace(b"\r\n", b"\n")

@@ -37,6 +37,9 @@ fn help(args: &Args) -> Output {
             commands::document::actions(commands::document::canonical(command)).join(" | ");
         if command == "cep" {
             actions.push_str(" | faixa | online");
+            return Output::text(format!(
+                "Usage: br-validators {command} <{actions}> [value] [options]\n\nActions: {actions}\nOnline option: --endpoint <template with {{cep}}>"
+            ));
         }
         return Output::text(format!(
             "Usage: br-validators {command} <{actions}> [value] [options]\n\nActions: {actions}"

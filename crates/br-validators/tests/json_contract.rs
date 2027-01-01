@@ -32,6 +32,15 @@ fn schemas_json_descrevem_os_envelopes_do_contrato() {
         .expect("enum lookup");
     assert_eq!(lookup_codes.len(), 3);
 
+    assert_eq!(
+        validation["$schema"],
+        "https://json-schema.org/draft/2020-12/schema"
+    );
+    assert_eq!(validation_codes[0], "INVALID_LENGTH");
+    assert_eq!(validation_codes[6], "UF_NOT_IMPLEMENTED");
+    assert_eq!(lookup_codes[0], "NOT_FOUND");
+    assert_eq!(lookup_codes[2], "INVALID_INPUT");
+    assert!(cep["properties"]["cep"]["pattern"].is_string());
     let required: Vec<&str> = cep["required"]
         .as_array()
         .expect("required")
@@ -73,6 +82,9 @@ fn documentacao_de_contratos_e_codigos_esta_completa() {
             "ERROR-CODES sem {field}"
         );
     }
+    let online = read("docs/ONLINE-LOOKUP-CONTRACT.md");
+    assert!(online.contains("br-validators cep online"));
+    assert!(online.to_lowercase().contains("playground"));
     for doc in [
         "docs/CI-CONTRACT.md",
         "docs/JSON-CONTRACT.md",

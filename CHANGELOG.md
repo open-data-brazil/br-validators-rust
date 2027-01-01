@@ -8,6 +8,8 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ### Adicionado
 
+- `compact_data` movido para `framework::compact` com teste de integração/idempotência (JSON compacto, hashes e bytes dos metadados atualizados sem reescrita desnecessária).
+- `measure_features` inclui a feature `cep-online`; testes de help cobrem aliases (`cartao-credito`, `titulo`, `nfe`) e a opção `--endpoint`; testes de contrato JSON validam `$schema`/enums e superfícies CLI/playground do contrato online.
 - CLI: comando `cep online <cep>` com `--endpoint` customizável e saída JSON de contrato, além de `help <comando>` com ações por tipo (`cpf`, `cep`, `ibge`, `compare`, etc.).
 - Artefatos JSON Schema (`docs/schema/*.schema.json`), campos opcionais de erro documentados em `docs/ERROR-CODES.md`, teste de hash do catálogo compartilhado da bateria e teste de compactação de todos os JSONs embutidos.
 - Teste Python de deriva do contrato de CI (`scripts/tests/test_ci_contract.py`) cobrindo `docs/CI-CONTRACT.md`, hook e workflows.
