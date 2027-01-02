@@ -115,4 +115,10 @@ pub struct Args {
     /// Template de endpoint para `cep online`; use `{cep}` como marcador.
     #[arg(long, help = "Endpoint template for online CEP ({cep})")]
     pub endpoint: Option<String>,
+    /// Timeout em milissegundos para `cep online`.
+    #[arg(long, help = "Timeout in milliseconds for online CEP")]
+    pub timeout_ms: Option<u64>,
+    /// Quantidade de retentativas para `cep online`.
+    #[arg(long, help = "Retry count for online CEP")]
+    pub retries: Option<u32>,
 }

@@ -53,10 +53,16 @@ pub(super) fn run(command: &str, action: &str, value: &str, args: &Args) -> Outp
         if value.is_empty() {
             return Output::usage("Missing CEP. Pass 8 digits (e.g. 01310100).");
         }
-        let client = match args.endpoint.as_deref() {
+        let mut client = match args.endpoint.as_deref() {
             Some(endpoint) => br::cep_online::CepOnlineClient::with_endpoint(endpoint),
             None => br::cep_online::CepOnlineClient::new(),
         };
+        if let Some(timeout_ms) = args.timeout_ms {
+            client = client.with_timeout(std::time::Duration::from_millis(timeout_ms));
+        }
+        if let Some(retries) = args.retries {
+            client = client.with_retries(retries, br::cep_online::CEP_ONLINE_DEFAULT_RETRY_DELAY);
+        }
         return match client.lookup(value) {
             Ok(record) => {
                 let line = format!(

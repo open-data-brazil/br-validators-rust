@@ -147,3 +147,43 @@ fn cep_online_consulta_endpoint_local_e_valida_entrada() {
     assert_eq!(value["code"], "INVALID_CEP");
     assert_eq!(execute(&["cep", "online"]).exit_code, 2);
 }
+
+#[test]
+fn cep_online_timeout_e_retentativas_sao_configuraveis() {
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::thread;
+    use std::time::Duration;
+    let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
+    let addr = listener.local_addr().expect("addr");
+    let server = thread::spawn(move || {
+        let (mut stream, _) = listener.accept().expect("accept");
+        let mut buf = [0_u8; 1024];
+        let _ = stream.read(&mut buf);
+        thread::sleep(Duration::from_millis(200));
+        let body = r#"{"cep":"01001-000","localidade":"São Paulo","uf":"SP"}"#;
+        let response = format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+            body.len(),
+            body
+        );
+        let _ = stream.write_all(response.as_bytes());
+    });
+    let endpoint = format!("http://{addr}/ws/{{cep}}/json/");
+    let output = execute(&[
+        "cep",
+        "online",
+        "01001-000",
+        "--endpoint",
+        &endpoint,
+        "--timeout-ms",
+        "30",
+        "--retries",
+        "0",
+        "--json",
+    ]);
+    let _ = server.join();
+    assert_eq!(output.exit_code, 1, "{output:?}");
+    let value: Value = serde_json::from_str(&output.stdout.join("\n")).unwrap();
+    assert_eq!(value["code"], "TIMEOUT");
+}

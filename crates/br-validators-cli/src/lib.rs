@@ -61,6 +61,7 @@ fn help(args: &Args) -> Output {
         }
         "batch" => format!("Usage: br-validators {command} <type> [options]"),
         "generate" => format!("Usage: br-validators {command} <type> [options]"),
+        "version" => "Usage: br-validators version".to_owned(),
         _ => return Output::usage(format!("Unknown command: {command}")),
     };
     Output::text(usage)
