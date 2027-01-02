@@ -24,6 +24,8 @@ pub const CEP_ONLINE_DEFAULT_RETRIES: u32 = 2;
 pub const CEP_ONLINE_DEFAULT_RETRY_DELAY: Duration = Duration::from_millis(200);
 /// TTL padrão do cache em memória.
 pub const CEP_ONLINE_DEFAULT_CACHE_TTL: Duration = Duration::from_secs(24 * 60 * 60);
+/// Capacidade padrão do cache em memória (entradas).
+pub const CEP_ONLINE_DEFAULT_CACHE_CAPACITY: usize = 1024;
 
 /// Códigos estáveis de falha do cliente online de CEP.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -119,6 +121,7 @@ pub struct CepOnlineClient {
     retries: u32,
     retry_delay: Duration,
     cache_ttl: Duration,
+    cache_capacity: usize,
     cache: Mutex<HashMap<String, CacheEntry>>,
 }
 
@@ -143,6 +146,7 @@ impl CepOnlineClient {
             retries: CEP_ONLINE_DEFAULT_RETRIES,
             retry_delay: CEP_ONLINE_DEFAULT_RETRY_DELAY,
             cache_ttl: CEP_ONLINE_DEFAULT_CACHE_TTL,
+            cache_capacity: CEP_ONLINE_DEFAULT_CACHE_CAPACITY,
             cache: Mutex::new(HashMap::new()),
         }
     }
@@ -166,6 +170,13 @@ impl CepOnlineClient {
     #[must_use]
     pub const fn with_cache_ttl(mut self, cache_ttl: Duration) -> Self {
         self.cache_ttl = cache_ttl;
+        self
+    }
+
+    /// Define a capacidade máxima do cache; zero desativa o cache.
+    #[must_use]
+    pub const fn with_cache_capacity(mut self, cache_capacity: usize) -> Self {
+        self.cache_capacity = cache_capacity;
         self
     }
 
@@ -230,11 +241,20 @@ impl CepOnlineClient {
         for attempt in 1..=max_attempts {
             match self.attempt_once(&agent, &url, source) {
                 AttemptOutcome::Success(record) => {
-                    if !self.cache_ttl.is_zero() {
+                    if !self.cache_ttl.is_zero() && self.cache_capacity > 0 {
                         let mut cache = self
                             .cache
                             .lock()
                             .unwrap_or_else(std::sync::PoisonError::into_inner);
+                        if cache.len() >= self.cache_capacity && !cache.contains_key(&cep) {
+                            if let Some(oldest) = cache
+                                .iter()
+                                .min_by_key(|(_, entry)| entry.expires_at)
+                                .map(|(key, _)| key.clone())
+                            {
+                                cache.remove(&oldest);
+                            }
+                        }
                         cache.insert(
                             cep.clone(),
                             CacheEntry {

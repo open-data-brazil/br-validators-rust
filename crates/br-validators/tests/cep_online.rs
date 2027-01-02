@@ -313,3 +313,16 @@ fn falha_de_rede_e_timeout_sao_retentaveis_e_mapeados() {
     let error = client.lookup("01001000").unwrap_err();
     assert_eq!(error.code, CepOnlineErrorCode::Timeout);
 }
+
+#[test]
+fn cache_respeita_capacidade_maxima() {
+    let server = TestServer::start(vec![reply(200, success_body())]);
+    let client = CepOnlineClient::with_endpoint(server.endpoint()).with_cache_capacity(1);
+    client.lookup("01001000").expect("primeiro");
+    client.lookup("20040020").expect("segundo");
+    assert_eq!(server.paths().len(), 2);
+    client.lookup("20040020").expect("segundo em cache");
+    assert_eq!(server.paths().len(), 2);
+    client.lookup("01001000").expect("primeiro expulso");
+    assert_eq!(server.paths().len(), 3);
+}
