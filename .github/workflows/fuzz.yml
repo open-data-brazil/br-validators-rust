@@ -23,10 +23,12 @@ jobs:
           - cnpj
           - cpf
           - detect
+          - mask
           - inscricao_estadual
           - nfe
           - pix
           - processo_judicial
+          - sanitize
           - telefone
     steps:
       - uses: actions/checkout@v7

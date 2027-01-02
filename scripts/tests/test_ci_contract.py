@@ -73,6 +73,31 @@ class CiContractTest(unittest.TestCase):
         self.assertIn("br-validators cep online", online)
         self.assertIn("playground", online.lower())
 
+    def test_hash_dos_schemas_json(self):
+        files = [
+            "docs/schema/validation-result.schema.json",
+            "docs/schema/lookup-result.schema.json",
+            "docs/schema/cep-online-record.schema.json",
+        ]
+        payload = b"".join((ROOT / file).read_bytes().replace(b"\r\n", b"\n") for file in files)
+        self.assertEqual(
+            hashlib.sha256(payload).hexdigest(),
+            "cd632ff2a09c0e74e0a767718c270235ca44c72cf1c96f3f89180169178fd75c",
+        )
+        self.assertTrue((ROOT / "docs/schema/README.md").is_file())
+
+    def test_hook_pre_push_tem_sintaxe_valida(self):
+        import shutil
+        import subprocess
+        if shutil.which("bash") is None:
+            self.skipTest("bash ausente")
+        result = subprocess.run(
+            ["bash", "-n", str(ROOT / ".githooks/pre-push")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_hash_do_catalogo_da_bateria(self):
         raw = (ROOT / "tools/battery/cases.json").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(

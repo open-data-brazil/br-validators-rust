@@ -70,3 +70,15 @@ name = "processo_judicial"
 path = "fuzz_targets/processo_judicial.rs"
 test = false
 doc = false
+
+[[bin]]
+name = "mask"
+path = "fuzz_targets/mask.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "sanitize"
+path = "fuzz_targets/sanitize.rs"
+test = false
+doc = false

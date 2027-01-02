@@ -8,6 +8,10 @@ Este arquivo registra as mudanças relevantes do projeto. O formato segue
 
 ### Adicionado
 
+- CLI `cep online` com `--timeout-ms` e `--retries`, documentação em `docs/CLI.md` e testes de timeout local.
+- Cache do cliente online de CEP com capacidade máxima configurável (`with_cache_capacity`, padrão 1024, expulsão por expiração) e teste dedicado.
+- Alvos de fuzz `mask` e `sanitize` (12 no total) e testes de help para todos os comandos documentados.
+- `docs/schema/README.md`, hash combinado dos JSON Schemas bloqueado em testes e teste Python de sintaxe do hook `pre-push`.
 - `compact_data` movido para `framework::compact` com teste de integração/idempotência (JSON compacto, hashes e bytes dos metadados atualizados sem reescrita desnecessária).
 - `measure_features` inclui a feature `cep-online`; testes de help cobrem aliases (`cartao-credito`, `titulo`, `nfe`) e a opção `--endpoint`; testes de contrato JSON validam `$schema`/enums e superfícies CLI/playground do contrato online.
 - CLI: comando `cep online <cep>` com `--endpoint` customizável e saída JSON de contrato, além de `help <comando>` com ações por tipo (`cpf`, `cep`, `ibge`, `compare`, etc.).

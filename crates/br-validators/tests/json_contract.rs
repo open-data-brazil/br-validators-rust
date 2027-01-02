@@ -41,6 +41,19 @@ fn schemas_json_descrevem_os_envelopes_do_contrato() {
     assert_eq!(lookup_codes[0], "NOT_FOUND");
     assert_eq!(lookup_codes[2], "INVALID_INPUT");
     assert!(cep["properties"]["cep"]["pattern"].is_string());
+    use sha2::{Digest, Sha256};
+    let mut hasher = Sha256::new();
+    for schema in [
+        "docs/schema/validation-result.schema.json",
+        "docs/schema/lookup-result.schema.json",
+        "docs/schema/cep-online-record.schema.json",
+    ] {
+        hasher.update(read(schema).as_bytes());
+    }
+    assert_eq!(
+        format!("{:x}", hasher.finalize()),
+        "cd632ff2a09c0e74e0a767718c270235ca44c72cf1c96f3f89180169178fd75c"
+    );
     let required: Vec<&str> = cep["required"]
         .as_array()
         .expect("required")
@@ -95,6 +108,7 @@ fn documentacao_de_contratos_e_codigos_esta_completa() {
         "docs/schema/validation-result.schema.json",
         "docs/schema/lookup-result.schema.json",
         "docs/schema/cep-online-record.schema.json",
+        "docs/schema/README.md",
         "tools/battery/cases.json",
     ] {
         assert!(root().join(doc).is_file(), "documento ausente: {doc}");
